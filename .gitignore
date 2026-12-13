@@ -1,0 +1,17 @@
+POSTPUB_REFEREE_REPORT_LOCAL_ONLY.md
+*.ndjson.gz
+*.tar.gz
+*.olean
+.lake/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+_draft_last.md
+_referee_last.md
+_revision_last.md

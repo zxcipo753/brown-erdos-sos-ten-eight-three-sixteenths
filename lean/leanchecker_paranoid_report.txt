@@ -1,0 +1,6 @@
+BESPi8 leanchecker-paranoid --from-export
+Lean v4.35.0
+Export SHA-256: c9ff93950aa25e72708d34a34887b7ccde3ad82c34ee322f7f017040f5360d85
+Exit code: 0
+Seconds: 3526.92
+Lean default kernel accepts the solution

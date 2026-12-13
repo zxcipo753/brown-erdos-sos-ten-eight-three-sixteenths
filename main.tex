@@ -1,0 +1,1033 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The (10,8)-problem of Brown, Erd\H{o}s and S\'os},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+\urlstyle{same}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\G}{\mathcal{G}_8^{(3)}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Infam}{\mathcal{I}}
+\newcommand{\cl}[1]{C_{#1}^{<8}}
+\newcommand{\pairs}[1]{\binom{#1}{2}}
+\newcommand{\wt}[1]{\sum_{p\in\binom{V(#1)}{2}}}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{The \texorpdfstring{$(10,8)$}{(10,8)}-problem of Brown, Erd\H{o}s and S\'os}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 14, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The maximum number of triples on \(n\) vertices with no eight triples
+spanning at most ten vertices is \((3/16+o(1))n^2\). This proves a
+conjecture of Pikhurko and Sun. We prove a finite upper bound of
+\((3/8)\binom n2\) under the additional sparsity conditions in the
+reduction of Delcourt and Postle. Starting with the cluster partition
+of Bodn\'ar, Pikhurko, Sun, Wang and Zeng, we take a maximal matching
+defined by six exact pairs of claim sets. We use a second weight
+function on the matched unions and never merge them again.
+This permits a sharp weighting with only \(294\) additional isomorphism
+types. We give the rational weights and an exhaustive verification.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How many triples can one choose on \(n\) vertices if every ten vertices
+span at most seven of them? In the notation of Brown, Erd\H{o}s and
+S\'os~\cite{BES,SEB}, the maximum for \(n\ge 10\) is
+\(f^{(3)}(n;10,8)\). We determine its leading term.
+
+\begin{theorem}\label{thm:main}
+The quadratic density in the \((10,8)\)-problem is
+\[
+  \pi(8)=\lim_{n\to\infty}\frac{f^{(3)}(n;10,8)}{n^2}
+        =\frac{3}{16}.
+\]
+\end{theorem}
+
+This settles Conjecture~1.3 of Pikhurko and Sun~\cite{PS}. Their
+Theorem~1.2 gives the lower bound. For the upper bound we use the
+reduction of Delcourt and Postle~\cite[Theorem~2.1]{DP}, which allows
+us to forbid, in addition, \(\ell\) triples on at most \(\ell+1\)
+vertices for \(2\le\ell\le7\). We write \(\G\) for the resulting
+forbidden family, including the original obstruction on eight edges.
+Our contribution is the following finite inequality.
+
+\begin{theorem}\label{thm:finite}
+Every \(n\)-vertex \(\G\)-free \(3\)-uniform hypergraph \(G\) satisfies
+\[
+  |E(G)|\le \frac{3}{8}\binom n2.
+\]
+In particular, \(|E(G)|<3n^2/16\) for every \(n\ge1\).
+\end{theorem}
+
+\subsection*{The quadratic problem}
+For \(k\ge2\), the problem with \(k\) edges on \(k+2\) vertices has
+order \(n^2\). Delcourt and Postle~\cite{DP} proved that the normalized
+extremal number has a limit \(\pi(k)\) for every \(k\). Shangguan~\cite{Sh}
+established existence for the corresponding problem in every uniformity.
+Here \(\pi(r,k)\) denotes the limit with \(r\)-edges and
+\((r-2)k+2\) vertices in the forbidden configuration, so
+\(\pi(k)=\pi(3,k)\).
+
+The first values illustrate the distinction between even and odd \(k\).
+Brown, Erd\H{o}s and S\'os~\cite{BES,SEB} observed that \(\pi(2)=1/6\),
+and Glock~\cite{Glock} proved that \(\pi(3)=1/5\).
+Glock, Joos, Kim, K\"uhn, Lichev and Pikhurko~\cite{GJKKLP} obtained
+\(\pi(4)=7/36\), using a decomposition into clusters for the upper
+bound and conflict-free matchings for the lower bound.
+Glock, Kim, Lichev, Pikhurko and Sun~\cite{GKLPS} then proved
+\[
+  \pi(5)=\pi(7)=\frac15,\qquad \pi(6)=\frac{61}{330}.
+\]
+For eight edges, Pikhurko and Sun~\cite[Theorems~1.1 and~1.2]{PS}
+proved \(\pi(r,8)=1/(r^2-r)\) for \(r\ge4\) and
+\(\pi(3,8)\ge3/16\). Chao, Huang and Liu~\cite{CHL} determined the
+quadratic densities for all \(r\ge4\) and showed that
+\(\pi(k)=1/5\) for every odd \(k\ge3\). This left \(k=8\) as the
+first outstanding case for triples.
+
+The general bound of Delcourt and Postle~\cite{DP} gives
+\(\pi(8)\le7/30\), and the results of Chao, Huang and
+Liu~\cite[Theorems~2.3 and~2.4]{CHL} imply \(\pi(8)\le1/5\).
+Bodn\'ar, Pikhurko, Sun, Wang and Zeng~\cite{BPSWZ} independently
+proved \(\pi(9)=1/5\) and improved the eight-edge bound to
+\[
+  \pi(8)\le\frac{5053}{26544}=0.190363\ldots\,.
+\]
+
+\subsection*{Why a matching suffices}
+Give each unordered vertex pair one unit of weight to distribute among
+the clusters of an edge partition. If every cluster receives at least
+\(t\) times its number of edges, then \(t|E(G)|\le\binom n2\).
+Thus we seek \(t=8/3\). The linear program of
+Bodn\'ar et al.~\cite[Section~4 and Appendix~A]{BPSWZ} assigns weight
+according to the sizes of the small configurations through the pair,
+called its claims. Their three merging rules give \(5{,}683\) cluster
+types and an optimum of \(13272/5053\), strictly below \(8/3\).
+Adding a recursive merge whenever one cluster claims \(1\) and the
+other claims \(3\) produces arbitrarily large clusters. For the rule
+\(2\mid3\), their partial enumeration already reached more than
+\(100\) vertices.
+
+The obstruction can be seen at a single pair. In our first weighting,
+a cluster whose only positive claim is \(1\) receives \(128/144\)
+there. A second cluster with positive claims exactly \(4\) and \(6\)
+receives \(24/144\). The two claim sets are compatible with the old rules
+and with the forbidden configurations, yet the sum is \(152/144\).
+There are just six such exceptions for two clusters. We join two
+clusters along an exceptional pair whenever both are still available.
+At the end, maximality excludes every exception between two unmatched
+clusters. We can then use a second weighting on the joined clusters,
+whose claims are computed afresh on the union. The crucial point is
+that joining creates no new claim of size \(1\) or \(2\). Hence the
+three original exclusions still apply to \emph{all} clusters.
+
+\section{Configurations, reduction and claims}\label{sec:claims}
+
+A \(3\)-graph \(G\) is a finite set of vertices with a set of distinct
+three-element edges. For a set \(D\) of edges put
+\(V(D)=\bigcup_{e\in D}e\). We retain isolated vertices in the ambient
+\(G\), but a subgraph \(F\) specified by its edges always has
+\(V(F)=V(E(F))\). Write \(e(F)=|E(F)|\) and \(v(F)=|V(F)|\).
+We abbreviate the unordered pair \(\{x,y\}\) to \(xy\) and put
+\([s]=\{1,\ldots,s\}\).
+
+The function \(f^{(3)}(n;s,k)\) is the maximum number of edges in an
+\(n\)-vertex \(3\)-graph with no \(k\) edges spanning at most \(s\)
+vertices. Set
+\[
+  \pi(k)=\lim_{n\to\infty}\frac{f^{(3)}(n;k+2,k)}{n^2}.
+\]
+An \(\ell^-\)-configuration consists of \(\ell\) edges on at most
+\(\ell+1\) vertices, where \(2\le\ell\le7\). An \(8\)-configuration
+consists of eight edges on at most ten vertices. Let \(\G\) be the
+family of all these configurations, and let \(\ex(n;\G)\) be the
+maximum size of an \(n\)-vertex \(3\)-graph containing none of them.
+Delcourt and Postle~\cite[Theorem~2.1]{DP} prove equality of the two
+corresponding upper limits (see also Shangguan~\cite[Lemma~5]{Sh}).
+We use the direction
+\begin{equation}\label{eq:reduction}
+  \pi(8)\le \limsup_{n\to\infty}\frac{\ex(n;\G)}{n^2}.
+\end{equation}
+This is an asymptotic assertion. The additional exclusions in
+Theorem~\ref{thm:finite} are used throughout the finite argument.
+
+Fix a \(\G\)-free \(G\). Following~\cite{GKLPS,BPSWZ}, for
+\(F\subseteq G\) and \(p=xy\in\pairs{V(G)}\) define the truncated
+claim set by
+\[
+  \cl{F}(p)=\{0\}\cup
+  \bigl\{j\in[7]\mid
+    \exists D\subseteq E(F),\ |D|=j,\ |p\cup V(D)|\le j+2\bigr\}.
+\]
+Write \(S_F(p)=\cl{F}(p)\setminus\{0\}\). Allowing \(0\) lets us
+ignore any one cluster when adding claims.
+
+\begin{lemma}\label{lem:tight}
+If \(D\) witnesses \(j\in S_F(p)\), then
+\(p\subseteq V(D)\subseteq V(F)\), \(|V(D)|=j+2\), and
+\(D=E(F[V(D)])\). In particular, \(\cl{F}(p)=\{0\}\) for
+\(p\notin\pairs{V(F)}\).
+\end{lemma}
+\begin{proof}
+For \(j=1\) the edge has three vertices, and for \(2\le j\le7\)
+the absence of a \(j^-\)-configuration gives \(|V(D)|\ge j+2\).
+Since \(|p\cup V(D)|\le j+2\), equality holds and \(p\subseteq V(D)\).
+An additional edge on \(V(D)\) would give \(j+1\) edges on \(j+2\)
+vertices. For \(j\le6\) this is a \((j+1)^-\)-configuration, and for
+\(j=7\) it contains an \(8\)-configuration.
+\end{proof}
+
+We call such a set \(D\) of \(j\) edges a \emph{\(j\)-tight set}.
+It witnesses the claim \(j\) at every pair in its support. More
+generally, a graph on its edge support is \emph{tight} if
+\(v(F)=e(F)+2\). For example, the two edges \(abc,abd\) form a tight
+graph. The pair \(cd\) has claim set \(\{0,2\}\) and the other five
+pairs have claim set \(\{0,1,2\}\).
+
+For finite sets of integers, \(A_1+\cdots+A_m\) denotes the Minkowski
+sum, consisting of all \(a_1+\cdots+a_m\) with \(a_i\in A_i\).
+The empty sum of sets is \(\{0\}\).
+
+\begin{lemma}[Addition of claims]\label{lem:add}
+For pairwise edge-disjoint \(F_1,\ldots,F_m\subseteq G\) and every
+\(p\in\pairs{V(G)}\),
+\[
+  8\notin\cl{F_1}(p)+\cdots+\cl{F_m}(p).
+\]
+\end{lemma}
+\begin{proof}
+Choose one claim \(j_i\) from each summand, with witness \(D_i\),
+taking \(D_i=\varnothing\) when \(j_i=0\).
+The \(D_i\) have disjoint edge sets and each contributes at most
+\(j_i\) vertices outside \(p\). If \(\sum_i j_i=8\), their union has
+eight edges on at most \(2+\sum_i j_i=10\) vertices.
+\end{proof}
+
+\section{The two partitions}\label{sec:partitions}
+
+\subsection{Phase 1. Closure under small claims}
+
+Our partitions are partitions of \(E(G)\) into nonempty parts, called
+\emph{clusters}. A rule \(a\mid b\) permits the union of two distinct
+parts if one claims \(a\) and the other claims \(b\) at the same pair,
+in either order. The first phase uses the rules of~\cite{BPSWZ},
+\[
+  \R_8=\{1\mid1,\ 1\mid2,\ 2\mid2\}.
+\]
+Call \(p\) \emph{eligible} in \(F\) if \(S_F(p)\cap\{1,2\}\ne\varnothing\).
+Start with the singletons \(\{e\}\) for \(e\in E(G)\). Whenever a pair
+is eligible in two distinct parts, replace those parts by their union.
+Each step reduces the number of parts. Write \(\PP_1\) for the terminal
+partition.
+
+\begin{proposition}\label{prop:unique}
+The first partition is independent of the order of the merges.
+\end{proposition}
+\begin{proof}
+Let \(Q\) be any partition in which no pair is eligible in two parts.
+Every part constructed in Phase~1 lies in a part of \(Q\), by induction.
+This holds for a singleton. At a merge, the two containing parts of
+\(Q\) inherit the respective witnesses at the common pair, so they
+coincide. Thus any two terminal partitions refine each other.
+\end{proof}
+
+\subsection{A catalogue closed under two gluings}
+
+Two parts merged in \(G\) may share vertices besides the selected pair.
+To capture every such overlap, we use the following closure from
+\cite[Appendix~A]{BPSWZ}. Let
+\(\C_1=\mathfrak{F}'_{\R_8}(3,8)\) be the least family of isomorphism
+types containing a single edge and closed under the following operations.
+All graphs in the family are simple, \(\G\)-free and taken on their
+edge supports.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{External gluing.} Take disjoint copies of \(F,H\) in the
+family, possibly of the same type. Choose eligible pairs \(p\) in \(F\)
+and \(q\) in \(H\), identify them by either bijection, and make no other
+identifications. Retain the union precisely when
+\begin{equation}\label{eq:external}
+  8\notin \cl{F}(p)+\cl{H}(q).
+\end{equation}
+\item \emph{Internal gluing.} For \(J\) in the family and \(u\ne v\)
+with \(\cl{J}(uv)=\{0\}\), identify \(u\) and \(v\). Retain the quotient
+\(J/(u=v)\) if it is a simple \(\G\)-free \(3\)-graph with \(e(J)\)
+edges.
+\end{enumerate}
+
+To justify~\eqref{eq:external}, the two copies have exactly two vertices
+in common, so no edges coincide. A set of \(a+b\le8\) edges meeting
+both copies takes \(a,b\ge1\) edges from the respective sides.
+Their supports have sizes at least \(a+2\) and \(b+2\), and their union
+has size at least \(a+b+2\). Equality holds precisely when both sides
+are tight and each contains the two identified vertices in its support.
+This rules out every crossing \(\ell^-\)-configuration. For \(a+b=8\)
+equality is equivalent to complementary claims at the glued pair.
+Conversely, such claims give eight edges on ten vertices. The same
+argument describes every crossing tight set of at most seven edges.
+
+\begin{proposition}[Coverage of the first partition]\label{prop:coverage}
+Every part constructed in Phase~1 is isomorphic to a member of \(\C_1\).
+\end{proposition}
+\begin{proof}
+Induct on the merges, starting with a single edge. Let \(F,H\) be
+edge-disjoint parts merged at \(xy\). Glue disjoint copies along \(xy\)
+alone to form \(J_0=F\sqcup_{xy}H\). Lemma~\ref{lem:add} gives
+\eqref{eq:external}. The natural homomorphism
+\(\phi_0\colon J_0\to F\cup H\) is surjective on vertices and bijective
+on edges.
+
+Suppose \(\phi_r\colon J_r\to F\cup H\) has these properties and
+\(\phi_r(u)=\phi_r(v)\) for distinct \(u,v\). A positive \(j\)-claim
+at \(uv\) would map to \(j\) distinct edges on at most \(j+1\)
+vertices. This contradicts uniformity for \(j=1\) and freeness for
+\(2\le j\le7\). Hence \(\cl{J_r}(uv)=\{0\}\).
+Identifying \(u,v\) can neither shrink an edge nor coalesce two edges,
+since their final images are distinct triples. The induced map
+\(\phi_{r+1}\colon J_r/(u=v)\to F\cup H\) is again vertex-surjective
+and edge-bijective. Any forbidden configuration in the quotient would
+map to one in \(F\cup H\), as a homomorphism cannot increase its
+support. This is therefore a legal internal gluing. Each step removes
+one vertex, and the final map is an isomorphism.
+\end{proof}
+
+\subsection{Enumerating the first catalogue}\label{sec:firstenum}
+
+We give the finite enumeration in detail so that its stopping point and
+all the tests below can be reproduced from the single edge. Use a list
+\(L\) with one labelled representative of each type found so far.
+A \emph{root} means a representative together with one unordered pair
+of its vertices. We count the pairs themselves, including pairs related
+by automorphisms.
+
+For a candidate \(J\), first reject repeated edges or edges of size
+less than three. Initialize \(S_J(p)=\varnothing\) at each pair.
+For each \(D\subseteq E(J)\) with \(1\le j=|D|\le8\), set \(T=V(D)\)
+and perform the following tests.
+\begin{equation}\label{eq:scan}
+\begin{array}{ll}
+ j\le7,\ |T|<j+2 & \text{reject }J,\\
+ j=8,\ |T|\le10 & \text{reject }J,\\
+ j\le7,\ |T|=j+2 & \text{insert }j\text{ in }S_J(p)
+                         \text{ for every }p\in\binom T2.
+\end{array}
+\end{equation}
+Lemma~\ref{lem:tight} proves that these tests recover all claims.
+They also give a convenient test for internal gluing. If \(S_J(uv)\)
+is empty, no edge contains \(uv\), and an edge collision would give
+two edges on four vertices containing \(uv\). A new
+\(\ell^-\)-configuration would lift to an \(\ell\)-tight set containing
+\(uv\). Thus the only remaining obstruction is a set of eight edges
+on exactly eleven vertices containing both \(u\) and \(v\) in its
+support. Identifying \(u,v\) reduces the size of just such a support
+to ten.
+
+The following procedure uses the order of insertion into \(L\).
+To \emph{insert} a graph means to apply~\eqref{eq:scan} and append it
+only if it passes and its isomorphism type is new.
+\begin{enumerate}[label=\arabic*.]
+\item Initialize \(L\) with one triple and set \(i=1\).
+\item While \(i\le |L|\), put \(F=L_i\). For each \(h\le i\) with
+\(h\ge1\), take all eligible roots of \(F\) and of \(L_h\) satisfying
+\eqref{eq:external}. Insert the external gluing for both bijections
+of the roots.
+\item In the same iteration, for every \(uv\) with \(S_F(uv)=\varnothing\),
+insert \(F/(u=v)\). Increase \(i\) by one and return to the test in
+step~2.
+\end{enumerate}
+In particular, \(h=i\) uses two disjoint copies. Each pair of list
+entries is processed when the later entry is reached, and every entry
+is tested for internal gluings. Every insertion is justified by a
+closure operation. Once the list stops growing and the last entry has
+been processed, the list is closed, so it equals \(\C_1\).
+
+For completeness, isomorphism can be tested as follows. Start with
+one vertex colour. Refine the colour of \(x\) by adjoining the multiset
+of unordered colour pairs on the other two vertices of every edge
+through \(x\). Rank the resulting signatures in lexicographic order,
+and iterate until the colour classes stabilize. If a class has size
+greater than one, choose a smallest such class, breaking ties by colour.
+In turn give each of its vertices a fresh colour and recurse on that
+choice. At a discrete colouring, return the sorted list of sorted
+triples in the colour order. Take the least of all returned lists.
+An isomorphism transports the entire branching procedure, and equal
+lists exhibit a relabelling. Thus comparing the lists is exact.
+
+The enumeration ends with
+\begin{equation}\label{eq:countone}
+ |\C_1|=5{,}683,\qquad \max_{F\in\C_1}v(F)=21,\qquad
+ \max_{F\in\C_1}e(F)=19 .
+\end{equation}
+These maxima are outputs of the enumeration. The catalogue size and
+maximum order agree with~\cite[Appendix~A]{BPSWZ}. Section~\ref{sec:certificate}
+gives the distribution by edge count together with the weight checks.
+
+\subsection{Phase 2. A maximal matching by exact claims}\label{sec:matching}
+
+On subsets of \(\{0,\ldots,7\}\), let \(\R_2\) be the symmetric
+relation consisting of the following six pairs and their reverses.
+\begin{equation}\label{eq:six}
+\begin{array}{ll}
+ (\{0,1\},\{0,4,6\}),       &(\{0,1,3\},\{0,4,6\}),\\
+ (\{0,1,3\},\{0,3,4,6\}),   &(\{0,1,2,4\},\{0,3,5\}),\\
+ (\{0,1\},\{0,3,5\}),       &(\{0,1,2\},\{0,3,5\}).
+\end{array}
+\end{equation}
+These tests require equality of the \emph{entire} truncated claim
+sets. For example, adjoining \(3\) to the second set of the first
+entry in~\eqref{eq:six} destroys that match.
+
+On \(\PP_1\) join distinct \(F_1,F_2\) if some pair \(p\) satisfies
+\((\cl{F_1}(p),\cl{F_2}(p))\in\R_2\).
+Choose any maximal matching in this graph. Explicitly, start with
+\(\U=\PP_1\) and \(\M=\varnothing\). As long as two members of \(\U\)
+are adjacent, remove both and put their union in \(\M\). The result is
+the edge partition
+\[
+                    \PP_2=\U\sqcup\M .
+\]
+The unmatched parts in \(\U\) have type~\(1\), and the matched unions
+in \(\M\) have type~\(2\). Maximality means that no two members of
+\(\U\) satisfy~\eqref{eq:six} at any pair. A union in \(\M\) is never
+eligible for a further match. In particular, each new cluster consists
+of precisely two original parts, regardless of the choices made.
+
+
+\section{Three structural lemmas}\label{sec:structure}
+
+\subsection{Small claims survive the change of partition}
+
+Claims of larger sizes can arise from edges in both halves of a
+matched cluster. For sizes \(1\) and \(2\), the first partition already
+precludes any such witness.
+
+\begin{lemma}[Preservation of \(\R_8\)]\label{lem:preserve}
+For \(M=F_1\cup F_2\in\M\) and every pair \(p\),
+\[
+  S_M(p)\cap\{1,2\}
+  =\bigl(S_{F_1}(p)\cup S_{F_2}(p)\bigr)\cap\{1,2\}.
+\]
+Consequently no two distinct parts of \(\PP_2\) satisfy any of
+\(1\mid1,\ 1\mid2,\ 2\mid2\) at a common pair.
+\end{lemma}
+\begin{proof}
+Every witness in one of the two parts remains a witness in \(M\).
+Conversely, a witness of size one lies in a single part. If a witness
+of size two uses \(e_1\in E(F_1)\) and \(e_2\in E(F_2)\), then
+\(|e_1\cup e_2|\le4\), so \(|e_1\cap e_2|\ge2\). Any pair in this
+intersection is \(1\)-claimed by both \(F_1\) and \(F_2\), contrary to
+termination of Phase~1. This pair need not be \(p\).
+
+Thus if \(p\) were eligible in distinct \(X,Y\in\PP_2\), it would be
+eligible in some part of \(\PP_1\) inside \(X\) and some part inside
+\(Y\). These two nonempty parts are distinct by edge-disjointness,
+again contradicting termination of Phase~1.
+\end{proof}
+
+\subsection{Which unions can occur?}
+
+Call the seven sets occurring on either side of~\eqref{eq:six}
+\emph{active}. Let \(\C_2\) consist of the isomorphism types obtained
+by externally gluing two members of \(\C_1\) at roots whose full
+claim sets satisfy~\eqref{eq:six}, using either endpoint bijection.
+Here the exact tests replace the eligibility test of Phase~1.
+Every entry of~\eqref{eq:six} satisfies~\eqref{eq:external}, so all
+these gluings are \(\G\)-free.
+
+\begin{lemma}[No third shared vertex]\label{lem:third}
+Every member of \(\C_1\) with an active root is tight.
+If \(F_1,F_2\) are matched at \(p=xy\), then
+\[
+  V(F_1)\cap V(F_2)=\{x,y\},\qquad
+  e(F_1)+e(F_2)\in\{6,7,9\}.
+\]
+In particular every member of \(\M\) is isomorphic to a member of
+\(\C_2\).
+\end{lemma}
+\begin{proof}
+For each row \(F\) of the first catalogue, count the pairs \(p\)
+with each of the seven exact claim sets by~\eqref{eq:scan}.
+For a given set, count the row once if this number is positive, and
+add the number itself to the root count. The results are in
+Table~\ref{tab:active}. Each row of the table gives the unique
+\((N,m)=(v(F),e(F))\) observed for that claim set. In every case
+\(N=m+2\).
+
+\begin{table}[htbp]
+\centering
+\caption{Active roots in the first catalogue. A cluster may contribute
+to more than one row.}\label{tab:active}
+\begin{tabular*}{.84\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\(\cl{F}(p)\) & \(N\) & \(m\) & Clusters & Roots \\
+\midrule
+\(\{0,1\}\)     &3&1& 1& 3\\
+\(\{0,1,2\}\)   &4&2& 1& 5\\
+\(\{0,1,3\}\)   &5&3& 1& 2\\
+\(\{0,1,2,4\}\) &6&4& 2&12\\
+\(\{0,3,5\}\)   &7&5& 9&17\\
+\(\{0,4,6\}\)   &8&6&42&77\\
+\(\{0,3,4,6\}\) &8&6&24&41\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Exactly \(18\) of the six-edge clusters occur in both of the last
+two rows. The remaining rows have distinct edge counts, so there
+are \(1+1+1+2+9+42+24-18=62\) distinct participating clusters.
+The root counts add without overlap to \(157\).
+
+By Proposition~\ref{prop:coverage} the table applies to \(F_1,F_2\).
+The possible sums of their edge counts are
+\[
+  1+5=6,\qquad 2+5=1+6=7,\qquad 3+6=4+5=9 .
+\]
+Write \(m=e(F_1)+e(F_2)\). Both supports contain \(p\) by
+Lemma~\ref{lem:tight}. If they shared a third vertex, their union
+would have \(m\) distinct edges on at most
+\[
+            (e(F_1)+2)+(e(F_2)+2)-3=m+1
+\]
+vertices. For \(m=6,7\) this is an \(m^-\)-configuration. For \(m=9\),
+deleting any edge leaves eight on at most ten vertices. Both
+possibilities contradict freeness. Thus the union is precisely the
+external gluing along \(p\).
+\end{proof}
+
+Conversely, each gluing in \(\C_2\) can occur as a matched cluster.
+Indeed, every member of \(\C_1\) can be built by first-phase merges
+on its own edges. This follows inductively for an external gluing.
+For an internal gluing, project the previous sequence of merges to
+the quotient. The map is bijective on edges and preserves each
+witness used for a merge, since its claimed pair cannot collapse
+by the zero-claim requirement. Thus one can build the two sides
+separately. They meet only at the glued pair, which is eligible
+on just one side. They form a terminal first partition of their
+union and can be matched in Phase~2.
+
+The number of choices of roots, counting the two sides in the order
+displayed in~\eqref{eq:six} and before choosing the endpoint bijection,
+is
+\[
+  3\cdot77+2\cdot77+2\cdot41+12\cdot17+3\cdot17+5\cdot17=807 .
+\]
+This gives \(1{,}614\) oriented gluings. With the labels of the first
+catalogue, keep the labels of the first graph and append the unglued
+vertices of the second in increasing order. There are \(1{,}120\)
+distinct labelled edge sets, all passing~\eqref{eq:scan}.
+The isomorphism test of Section~\ref{sec:firstenum} gives
+\[
+\begin{array}{c|rrr|r}
+  (m,N)&(6,8)&(7,9)&(9,11)&\text{Total}\\ \hline
+  \text{Types in }\C_2&10&75&209&294 .
+\end{array}
+\]
+As a separate check, the \(294\) representatives have
+\(10\binom82+75\binom92+209\binom{11}2=14{,}475\) vertex pairs.
+Of the corresponding identifications, \(7{,}730\) preserve simplicity,
+uniformity and the edge count. None is \(\G\)-free, in agreement with
+the same \(m+1\) vertex argument.
+
+
+\subsection{The weighting inequality}
+
+For a set \(S\subseteq[7]\) put \(S^0=S\cup\{0\}\).
+Consider two finite multisets \(\A,\B\) of subsets of \([7]\),
+with entries of types \(1,2\), respectively. Write
+\(\mathcal L=\A\uplus\B\), retaining all occurrences and their types.
+Call \((\A,\B)\) \emph{admissible} if
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item at most one occurrence in \(\mathcal L\) meets \(\{1,2\}\),
+\item for distinct occurrences \(S,T\) in \(\A\) one has
+\((S^0,T^0)\notin\R_2\), and
+\item \(8\notin\sum_{S\in\mathcal L} S^0\), with Minkowski addition.
+\end{enumerate}
+In (b) it is essential to test just the unmatched parts. The matching
+places no such restriction on a pair involving a matched union.
+
+Let
+\[
+  \Infam=\{S\subseteq\{3,5,6,7\}\mid \{3,5\}\nsubseteq S\}.
+\]
+These \(2^4-2^2=12\) sets are exactly those that admit arbitrarily
+many repetitions under (a) and (c). Indeed, for a member of \(\Infam\)
+any three positive summands total at least nine, and the only
+possible decomposition of eight into two elements of \(\{3,5,6,7\}\)
+is \(3+5\). Outside \(\Infam\), a set meets \(\{1,2\}\), contains
+\(4\), or contains both \(3\) and \(5\). Two occurrences in the
+second case give \(4+4\), and in the third case give \(3+5\).
+
+\begin{lemma}[Two-phase weighting]\label{lem:weight}
+Let \(W_1,W_2\colon 2^{[7]}\to[0,1]\) satisfy the following conditions.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \(W_1(S)=W_2(S)=0\) for all \(S\in\Infam\).
+\item \(0\le W_2(S)\le W_1(S)\le1\) for all \(S\subseteq[7]\).
+\item For each \(F\in\C_1\),
+\(\displaystyle \wt{F} W_1(S_F(p))\ge \frac83 e(F)\).
+\item For each \(M\in\C_2\),
+\(\displaystyle \wt{M} W_2(S_M(p))\ge \frac83 e(M)\).
+\item For every admissible \((\A,\B)\) in which each occurrence has
+positive weight for its type,
+\[
+        \sum_{S\in\A} W_1(S)+\sum_{T\in\B} W_2(T)\le1 .
+\]
+\end{enumerate}
+Then every \(n\)-vertex \(\G\)-free \(G\) satisfies
+\(\displaystyle |E(G)|\le\frac38\binom n2\), which is strictly less
+than \(3n^2/16\) for \(n\ge1\).
+\end{lemma}
+\begin{proof}
+First, (1) bounds the number of positive occurrences in any
+admissible multiset by three. In fact, at most one can meet
+\(\{1,2\}\), at most one can contain \(4\), and at most one can contain
+\(\{3,5\}\), even when the occurrences have different types.
+Removing zero-weight occurrences preserves admissibility. In (c)
+a choice of summands from the remaining entries extends by \(0\) at
+each deleted entry. Thus (5) applies to arbitrary finite admissible
+multisets without any bound on the number of zero weights.
+
+Choose the partition \(\PP_2\) from Section~\ref{sec:partitions}.
+At \(p\in\pairs{V(G)}\) take one occurrence of \(S_X(p)\) for each
+\(X\in\PP_2\), in \(\A\) for \(X\in\U\) and in \(\B\) for \(X\in\M\).
+Lemma~\ref{lem:preserve}, maximality of the matching and
+Lemma~\ref{lem:add} give (a), (b) and (c), respectively.
+Writing \(\tau(X)\) for the type of \(X\), we obtain
+\(\sum_{X\in\PP_2} W_{\tau(X)}(S_X(p))\le1\).
+
+By Proposition~\ref{prop:coverage} and Lemma~\ref{lem:third}, each
+cluster satisfies its corresponding inequality (3) or (4).
+Relabelling preserves every claim, and pairs outside the cluster
+support have weight zero by Lemma~\ref{lem:tight} and (1).
+Summing in the two orders now gives
+\[
+ \frac83 |E(G)|
+ =\sum_{X\in\PP_2}\frac83 e(X)
+ \le\sum_{p\in\binom{V(G)}2}\ \sum_{X\in\PP_2}
+               W_{\tau(X)}(S_X(p))
+ \le\binom n2 .
+\]
+Finally \(\frac38\binom n2=3n(n-1)/16<3n^2/16\) for \(n\ge1\).
+\end{proof}
+
+
+\section{The rational certificate and the main theorems}\label{sec:certificate}
+
+Put \(D=144\) and \(w_i(S)=D W_i(S)\) for \(i=1,2\).
+The integer target per edge is \((8/3)D=384\).
+Table~\ref{tab:weights} specifies the certificate. In this section
+a string of distinct increasing digits in place of a set denotes the
+set of those digits, so \(146\) stands for \(\{1,4,6\}\). The
+automatically available claim \(0\) is omitted.
+
+\begin{table}[htbp]
+\centering
+\caption{Numerators \(w_1=144W_1\) and \(w_2=144W_2\).
+Both vanish on all \(64\) unlisted sets.}\label{tab:weights}
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{\hspace{1.8em}}lrr@{\hspace{1.8em}}lrr@{\hspace{1.8em}}lrr@{}}
+\toprule
+\(S\)&\(w_1\)&\(w_2\)&\(S\)&\(w_1\)&\(w_2\)&\(S\)&\(w_1\)&\(w_2\)&\(S\)&\(w_1\)&\(w_2\)\\
+\cmidrule(r){1-3}\cmidrule(r){4-6}\cmidrule(r){7-9}\cmidrule{10-12}
+1       & 128 &   0 & 1245    & 144 &   0 & 12356   & 144 & 144 & 12457   & 144 &   0 \\
+2       & 123 &   0 & 345     &  15 &   0 & 456     &  16 &  16 & 3457    &  21 &   0 \\
+12      & 129 &   0 & 1345    & 130 &   0 & 12456   & 144 & 144 & 23457   &  36 &   0 \\
+13      & 144 &   0 & 2345    & 102 &   0 & 3456    &  16 &  16 & 123457  & 144 &   1 \\
+\addlinespace[3pt]
+23      &  72 &   0 & 12345   & 144 &   0 & 13456   & 144 & 144 & 467     &  35 &  35 \\
+123     & 144 &   0 & 46      &  24 &   0 & 23456   & 144 &  58 & 12467   & 126 & 126 \\
+24      &  96 &   0 & 146     & 126 & 126 & 123456  & 144 & 144 & 3467    &  13 &  13 \\
+124     & 144 &   0 & 246     & 126 &   0 & 1237    & 139 & 139 & 123467  & 144 & 144 \\
+\addlinespace[3pt]
+134     & 144 &   0 & 1246    & 126 &   0 & 47      &   3 &   3 & 3567    & 109 & 109 \\
+234     &  96 &   0 & 346     &  16 &   0 & 1247    &  74 &  74 & 123567  & 144 & 144 \\
+1234    & 144 &   0 & 1346    &  76 &   0 & 12347   &  75 &  75 & 4567    & 144 & 144 \\
+35      &  18 &   0 & 2346    &  40 &   0 & 157     &  23 &  23 & 124567  & 144 & 144 \\
+\addlinespace[3pt]
+135     & 120 &   0 & 12346   & 144 &   0 & 357     &  18 &   0 & 34567   & 144 & 144 \\
+235     &  15 &   0 & 356     &  16 &  10 & 1357    &  84 &   0 & 134567  & 120 & 120 \\
+1235    & 144 &   0 & 1356    &  80 &   0 & 12357   & 144 &   0 & 234567  &  26 &   0 \\
+45      &  15 &   0 & 2356    &  24 &   0 & 457     &  21 &   0 & 1234567 & 144 & 144 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{The cluster inequalities}
+
+Inspection of the \(128\) subsets gives
+\(0\le w_2(S)\le w_1(S)\le144\), with \(64\) positive values of
+\(w_1\) and \(26\) of \(w_2\). The remaining \(64\) subsets outside
+the table include all \(12\) members of \(\Infam\). This proves
+conditions (1) and (2) of Lemma~\ref{lem:weight}.
+
+For (3) and (4), compute the integer surplus
+\begin{equation}\label{eq:surplus}
+ \Delta_i(F)=\wt{F} w_i(S_F(p))-384e(F)
+       \qquad(F\in\C_i).
+\end{equation}
+For example, a single edge has \(3\cdot128=384\) units of weight
+in the first catalogue. For two edges sharing two vertices the
+calculation is \(5\cdot129+123=768\), using the six pairs described
+after Lemma~\ref{lem:tight}. Both give equality.
+
+For each \(F\), start a counter at \(-384e(F)\). Apply
+\eqref{eq:scan} and add the table entry for each pair once, regardless
+of how many witnesses produced its claims. Group the final counters
+by edge count, recording their minimum and the number that vanish.
+Table~\ref{tab:surplus} gives the results. We distinguish equality in
+the weight inequality from tightness of the support.
+
+\begin{table}[htbp]
+\centering
+\caption{Cluster counts, minimum surpluses and equality counts by
+number of edges. A dash indicates an empty family.}
+\label{tab:surplus}
+\small
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}r rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{First catalogue \(\C_1\)}
+& \multicolumn{3}{c}{Second catalogue \(\C_2\)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+\(e(F)\)& Types & \(\min\Delta_1\) & Equality
+        & Types & \(\min\Delta_2\) & Equality\\
+\midrule
+ 1 &    1 &    0 &  1 & -- & -- & --\\
+ 2 &    1 &    0 &  1 & -- & -- & --\\
+ 3 &    3 &    0 &  2 & -- & -- & --\\
+ 4 &   10 &    0 &  4 & -- & -- & --\\
+ 5 &   40 &    0 &  6 & -- & -- & --\\
+ 6 &  201 &    0 & 12 & 10 &  0 &  4\\
+ 7 & \(1{,}159\) & 0 & 4 & 75 & 0 & 2\\
+ 9 &  199 &   36 &  0 &209 &  0 &  2\\
+11 &  267 &   84 &  0 & -- & -- & --\\
+13 &  360 &  120 &  0 & -- & -- & --\\
+15 &  445 & \(1{,}140\) & 0 & -- & -- & --\\
+17 &  963 & \(2{,}160\) & 0 & -- & -- & --\\
+19 & \(2{,}034\) & \(3{,}180\) & 0 & -- & -- & --\\
+\midrule
+All & \(5{,}683\) & 0 & 30 & 294 & 0 & 8\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In particular, for \(i=1,2\) and every \(F\in\C_i\),
+\[
+   144\wt{F} W_i\bigl(\cl{F}(p)\setminus\{0\}\bigr)\ge384e(F).
+\]
+There are \(30\) equality cases for \(i=1\) and \(8\) for \(i=2\).
+The second inequality also holds in the direct check of all
+\(1{,}120\) labelled realizations before passage to isomorphism types.
+
+\subsection{The pair inequality}\label{sec:pair}
+
+We first check (5) directly from the printed weights. Call a set
+\emph{eligible} if it meets \(\{1,2\}\), as for roots in Phase~1.
+At most one occurrence is eligible. Of two positive occurrences
+neither of which is eligible, one must contain \(4\) and the other
+must contain both \(3\) and \(5\). The former cannot contain \(3\)
+or \(5\), and the latter cannot contain \(4\), by (c).
+Their respective numerators are therefore at most \(35\) and \(109\),
+with sum at most \(144\).
+
+For an eligible \(S\) and an ineligible \(T\) of positive weight, (c) says
+exactly that \(S\cap\{8-j\mid j\in T\}=\varnothing\) when just these
+two entries are present. Delete the forbidden digits from consideration
+in the \(S\)-column of Table~\ref{tab:weights}. The following are all
+the cases with \(w_1(S)+w_1(T)>144\).
+\[
+\begin{array}{c|rrrrrr}
+ S & 1 & 13 & 13 & 124 & 1 & 12\\
+ T & 46 & 46 & 346 & 35 & 35 & 35\\ \hline
+ w_1(S)+w_1(T) & 152 & 168 & 160 & 162 & 146 & 147
+\end{array}
+\]
+For clarity, the only possible \(T\)'s with a compatible eligible set
+of positive weight are listed below. The second row gives the
+largest remaining \(w_1(S)\) after excluding the six cases above.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{c|rrrrrrrrrrrr}
+ T & 35&45&345&46&346&356&456&3456&47&357&457&3457\\ \hline
+ \max w_1(S)&126&129&129&120&128&128&128&128&123&126&123&123
+\end{array}
+\]
+Indeed, every other positive ineligible set contains both \(6\)
+and \(7\). Each of the six exceptions is excluded for two type~\(1\)
+entries by~\eqref{eq:six}, and every set in an exception has \(w_2=0\).
+This proves the two-entry bound for both types, since \(w_2\le w_1\).
+
+With three positive entries there must be an eligible set, a set
+containing \(4\) and a set containing both \(3\) and \(5\), all
+distinct occurrences. The eligible set cannot contain \(1\), since
+\(1+4+3=8\). It must contain \(2\), so neither other set contains
+\(6\). The eligible set itself avoids \(3,4,5\) by (c).
+Table~\ref{tab:weights} now leaves only \(2\) for the eligible set,
+\(47\) for the set containing \(4\), and \(35\) or \(357\) for the
+last set. Only \(47\) can take either
+type. Each of the four resulting choices has numerator
+\(123+3+18=144\).
+
+\paragraph{Exhaustive count.}
+For an independent check, order the \(90\) positive entries \((i,S)\)
+first by type and then by \(\sum_{j\in S}2^{j-1}\).
+Start with the empty list and \(P=\{0\}\). At each node record the
+sum of the numerators, then try every entry at least as large as the
+last, allowing repetition. Require (a) and (b), and form
+\[
+ P'=\{a+b\mid a\in P,\ b\in S^0,\ a+b\le8\}.
+\]
+Reject the extension if \(8\in P'\), and otherwise recurse with \(P'\).
+Inductively \(P\) consists of exactly the attainable sums up to eight,
+since subsequent summands are nonnegative. Admissibility is inherited
+by sublists. Thus every admissible multiset appears once in sorted
+order. The search records every node, with no reduction to maximal
+multisets. Its counts are
+\[
+\begin{array}{c|rrrr|r}
+ \text{Length} &0&1&2&3&\text{Total}\\ \hline
+ \text{Multisets}&1&90&81&4&176 .
+\end{array}
+\]
+The largest weight is \(144/144=1\), as required in (5).
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+All five conditions of Lemma~\ref{lem:weight} hold for the two
+functions in Table~\ref{tab:weights}. The lemma gives the asserted
+finite bound and its strict quadratic consequence.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By~\eqref{eq:reduction} and Theorem~\ref{thm:finite},
+\[
+ \pi(8)\le\limsup_{n\to\infty}\frac{\ex(n;\G)}{n^2}
+ \le\lim_{n\to\infty}\frac{3}{8n^2}\binom n2=\frac{3}{16}.
+\]
+The reverse inequality is Theorem~1.2 of Pikhurko and Sun~\cite{PS}.
+\end{proof}
+
+\section{Computational verification and Lean 4 formalization}\label{sec:verification}
+
+\subsection{Reproducing the finite calculations}
+
+In \texttt{verify/}, the program \texttt{bes8\_gen.c} starts from
+one triple and reproduces \texttt{clusters\_C1\_5683.txt} byte for
+byte using \(\R_8\). Each row records the order, edge count, histogram
+of \(S_F(p)\) and edge list. The histogram is indexed by the masks
+\(\sum_{j\in S}2^{j-1}\).
+
+The generator combines tight sets as in~\eqref{eq:external} and
+tries both endpoint bijections for each orbit of roots under known
+automorphisms. Hashing the signatures in colour refinement is safe.
+A collision merely leaves a coarser class for subsequent branching,
+and the final comparison uses full lists of triples.
+
+One can also check closure directly on the finished list. Group all
+eligible roots by mask. Take unordered pairs of roots with repetition,
+discarding the mask pairs that fail~\eqref{eq:external}. Before any
+symmetry reduction, \(57{,}701\) choices remain, giving \(115{,}402\)
+endpoint assignments. For internal gluings there are \(142{,}239\)
+roots with empty positive claim set. The eleven-vertex test of
+Section~\ref{sec:firstenum} leaves \(2{,}058\) identifications.
+All outputs occur in the list. The external gluings give \(5{,}561\)
+types and the internal ones give \(505\), with \(384\) common to
+both. Together with the single edge these account for all
+\(1+5{,}561+505-384=5{,}683\) types. This checks generation as well
+as closure. Parents of an external gluing have fewer edges. The parent
+of an internal gluing has the same number of edges and one more vertex.
+Induction on \((e(F),-v(F))\) in lexicographic order on this finite
+list recovers every row from the single edge.
+
+The separate program \texttt{audit\_all\_5683.c} recomputes freeness,
+the entire histogram and \(\Delta_1\) from each edge list. It enumerates
+subsets of up to eight edges and stops extending a subset once its
+support exceeds ten vertices. Support can only increase, so no forbidden
+configuration or positive claim witness is lost.
+The file \texttt{bes8\_cert.json} contains the two arrays of numerators.
+Using them, \texttt{verify\_proof.py} checks the first catalogue,
+reconstructs the active roots and both gluings of every compatible root
+pair, and computes claims on the labelled unions directly from edge
+subsets. It also checks the vertex identifications on the representatives
+and performs the multiset search of Section~\ref{sec:pair}. All
+inequalities use integer arithmetic.
+
+As a cross-check on Phase~1, we recovered the optimum
+\(13272/5053\) of the original one-weight program
+of~\cite[Appendix~A]{BPSWZ} on the regenerated catalogue, checking
+primal and dual feasibility over the rationals. An optimal weighting
+has exactly the \(22\) equality types in the ancillary list of
+\cite{BPSWZ}, compared up to isomorphism. This comparison concerns
+the earlier weighting. The proof of Theorem~\ref{thm:finite} uses
+only feasibility of the two weights printed here.
+
+\subsection{The formal statement and its hypotheses}
+
+The theorem \texttt{BESPi8.bes\_pi8\_upper\_bound\_from\_C1} in
+\texttt{lean/} applies to every \(n\) and every \(\G\)-free
+\(3\)-uniform edge set \(E\) on \(n\) vertices satisfying
+\texttt{CatalogueHyp C1 E}. This explicit hypothesis requires a
+terminal first partition in which each part admits a relabelling,
+injective on its support, taking its edges onto one of the \(5{,}683\)
+decoded rows of \texttt{C1}. The conclusions are
+\[
+         8|E|\le3\binom n2,\qquad
+         n\ge1\ \Longrightarrow\ 16|E|<3n^2 .
+\]
+
+Lean proves the addition lemma, existence of the two partitions,
+uniqueness of the first, preservation of the small claims, the
+intersection assertion for tight parts of the permitted sizes and
+the two-phase weighting inequality. Uniqueness allows the partition
+in the catalogue hypothesis to be used with the constructed matching.
+The finite checks in the formal proof have the following scope.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For all \(5{,}683\) rows, a bit table has one position for each
+edge subset. Adjoining an edge doubles the width, with the two halves
+recording its absence and presence. Tests on edge and vertex counts
+implement~\eqref{eq:scan} in parallel across the positions. The total
+width summed over the rows is
+\(\sum_{F\in\C_1}2^{e(F)}=1{,}210{,}966{,}398\).
+The proofs establish freeness, the first local bound and coverage of
+all active roots by the \(62\) tight participating rows.
+\item The \(294\) second-catalogue rows are checked for freeness, the
+second local bound and the impossibility of an edge-count-preserving
+free internal identification. Explicit vertex maps for all \(1{,}614\)
+oriented gluings prove coverage. The formal argument needs only
+coverage and distinct row codes. The count up to isomorphism comes
+from the separate canonical labelling calculation.
+\item The pair proof verifies the bounds on both arrays, all \(176\)
+positive multisets and the absence of admissible extensions at depth
+three. An induction on the search, together with removal of zero
+weights, gives the inequality for arbitrary finite index sets.
+\end{enumerate}
+
+Three steps lie outside this Lean theorem. The implication from
+freeness to \texttt{CatalogueHyp C1 E} uses
+Proposition~\ref{prop:coverage} and the exhaustive closure calculation
+of Section~\ref{sec:firstenum}. The asymptotic reduction
+\eqref{eq:reduction} and the matching lower bound of
+Pikhurko and Sun~\cite[Theorem~1.2]{PS} are the two external results
+used to pass to Theorem~\ref{thm:main}.
+
+\paragraph{Proof checking.}
+The catalogue and audit modules are generated from the reference
+data by \texttt{generate\_catalogue.py} and \texttt{generate\_gates.py}.
+The accompanying audit records a build of \(34\) files
+(\(57{,}522\) lines) with Lean 4.35.0 and Mathlib revision
+\texttt{56a00585}. The build treated warnings as errors and reported
+none. The proof uses no \texttt{sorry}, custom axioms or
+\texttt{native\_decide}. Its only axioms are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Three separate
+external checks accepted the same proof-term export of
+\(24{,}190\) declarations. Both \texttt{leanchecker} and
+\texttt{leanchecker-paranoid} replayed it in \texttt{-{}-from-export}
+mode, and the independent Rust checker \texttt{nanoda\_bin} checked
+all \(24{,}190\) declarations with zero errors.
+
+\section{Concluding remarks}\label{sec:end}
+
+The six exact tests in~\eqref{eq:six} remove precisely the two-entry
+violations of the first weighting. A maximal matching suffices because
+the second weighting accommodates every interaction involving a
+matched union. This separates the choice of which pairs to join from
+the recursive construction of the first catalogue. For the next even
+values \(\pi(10),\pi(12),\ldots\), a natural question is whether a
+bounded number of such matching steps can again produce sharp
+weights while keeping the families of clusters finite.
+
+\paragraph{Data and code availability.}
+The companion repository contains the catalogues, weight certificate,
+verification programs and Lean sources.
+\begin{center}
+\small\url{https://github.com/zxcipo753/brown-erdos-sos-ten-eight-three-sixteenths}
+\end{center}
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
+
+\begin{thebibliography}{10}
+
+\bibitem{BPSWZ}
+L.~Bodn\'ar, O.~Pikhurko, S.~Sun, Y.~Wang and J.~Zeng,
+\emph{The quadratic Brown--Erd\H{o}s--S\'os problem for \(3\)-uniform
+hypergraphs with \(8\) and \(9\) edges},
+\arxiv{2610.03323}, 2026.
+
+\bibitem{BES}
+W.~G.~Brown, P.~Erd\H{o}s and V.~T.~S\'os,
+\emph{Some extremal problems on \(r\)-graphs},
+in \emph{New Directions in the Theory of Graphs}
+(Proc. Third Ann Arbor Conf., Univ. Michigan, 1971),
+Academic Press, New York--London, 1973, pp.~53--63.
+
+\bibitem{CHL}
+T.-W.~Chao, X.~Huang and H.~Liu,
+\emph{Asymptotics of the Brown--Erd\H{o}s--S\'os problem at integer
+exponents}, \arxiv{2609.38115}, 2026.
+
+\bibitem{DP}
+M.~Delcourt and L.~Postle,
+\emph{The limit in the \((k+2,k)\)-problem of Brown, Erd\H{o}s and
+S\'os exists for all \(k\ge2\)},
+Proc. Amer. Math. Soc. \textbf{152} (2024), 1881--1891.
+
+\bibitem{Glock}
+S.~Glock,
+\emph{Triple systems with no three triples spanning at most five points},
+Bull. Lond. Math. Soc. \textbf{51} (2019), no.~2, 230--236.
+
+\bibitem{GJKKLP}
+S.~Glock, F.~Joos, J.~Kim, M.~K\"uhn, L.~Lichev and O.~Pikhurko,
+\emph{On the \((6,4)\)-problem of Brown, Erd\H{o}s and S\'os},
+Proc. Amer. Math. Soc. Ser.~B \textbf{11} (2024), 173--186.
+
+\bibitem{GKLPS}
+S.~Glock, J.~Kim, L.~Lichev, O.~Pikhurko and S.~Sun,
+\emph{On the \((k+2,k)\)-problem of Brown, Erd\H{o}s, and S\'os for
+\(k=5,6,7\)},
+Canad. J. Math. \textbf{78} (2026), no.~5, 1566--1608.
+\arxiv{2403.04474}.
+
+\bibitem{PS}
+O.~Pikhurko and S.~Sun,
+\emph{On the quadratic \(8\)-edge case of the Brown--Erd\H{o}s--S\'os
+problem}, European J. Combin. \textbf{135} (2026), 104364.
+\arxiv{2506.01739}.
+
+\bibitem{Sh}
+C.~Shangguan,
+\emph{Degenerate Tur\'an densities of sparse hypergraphs II: a solution
+to the Brown--Erd\H{o}s--S\'os problem for every uniformity},
+SIAM J. Discrete Math. \textbf{37} (2023), 1920--1929.
+
+\bibitem{SEB}
+V.~T.~S\'os, P.~Erd\H{o}s and W.~G.~Brown,
+\emph{On the existence of triangulated spheres in \(3\)-graphs, and
+related problems}, Period. Math. Hungar. \textbf{3} (1973), 221--228.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,27 @@
+{
+  "title": "The (10,8)-problem of Brown, Erdős and Sós",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-14",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    },
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    }
+  ],
+  "description": "We resolve the quadratic 8-edge case of the Brown–Erdős–Sós problem for 3-uniform hypergraphs, proving that lim_{n -> infinity} f^{(3)}(n; 10, 8) / n^2 = 3/16 and confirming Conjecture 1.3 of Pikhurko and Sun. Specifically, we prove that every n-vertex G_8^{(3)}-free 3-uniform hypergraph has at most (3/8) C(n,2) edges via a two-phase non-monotone matching cluster-weighting framework. Starting from the finite Phase-1 closure under the monotone merging rules {1|1, 1|2, 2|2} (5,683 clusters), we perform a one-shot maximal matching along six exact claim-set rules, which avoids cascading cluster growth, preserves {1|1, 1|2, 2|2}-closure globally across both phases, admits no third shared vertex between matched clusters (yielding 294 pure external Phase-2 gluing classes), and is certified by an explicit rational weight pair with common denominator 144.",
+  "keywords": [
+    "extremal hypergraph theory",
+    "Brown-Erdos-Sos problem",
+    "3-uniform hypergraphs",
+    "cluster weighting",
+    "linear programming"
+  ],
+  "license": "MIT",
+  "access_right": "open"
+}
