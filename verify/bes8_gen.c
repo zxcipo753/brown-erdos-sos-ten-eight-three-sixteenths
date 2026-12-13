@@ -8,6 +8,7 @@
 #define MAXE 64
 #define MAXK 9
 #define MAX_TIGHTS 512
+#define MAX_RULES 16
 
 typedef struct {
     int N;
@@ -25,10 +26,10 @@ typedef struct {
     // Vertex orbit / pair orbit from canonicalizer
     int n_auts;
     uint8_t auts[64][MAXN];
-    int n_r_left[16];
-    uint8_t r_left_a[16][512], r_left_b[16][512];
-    int n_r_right[16];
-    uint8_t r_right_a[16][512], r_right_b[16][512];
+    int n_r_left[MAX_RULES];
+    uint8_t r_left_a[MAX_RULES][512], r_left_b[MAX_RULES][512];
+    int n_r_right[MAX_RULES];
+    uint8_t r_right_a[MAX_RULES][512], r_right_b[MAX_RULES][512];
 } Cluster;
 
 static int G_K = 8;
@@ -406,8 +407,8 @@ static void add_edge(Cluster *g, uint8_t a, uint8_t b, uint8_t c) {
 static Cluster *try_external_merge(const Cluster *A, int u0, int v0, const Cluster *B, int u1, int v1) {
     int N = A->N + B->N - 2;
     if (N > MAXN) {
-        fprintf(stderr, "WARN: N=%d > MAXN\n", N);
-        return NULL;
+        fprintf(stderr, "ERROR: MAXN (%d) exceeded in external merge (N=%d)\n", MAXN, N);
+        exit(2);
     }
     Cluster tmp;
     tmp.N = N;
@@ -437,11 +438,15 @@ static Cluster *try_external_merge(const Cluster *A, int u0, int v0, const Clust
     // Crossing tight sets containing glued pair (u0, v0)
     uint32_t pA = (1U << u0) | (1U << v0);
     uint32_t pB = (1U << u1) | (1U << v1);
-    uint32_t Bt[MAX_TIGHTS]; uint8_t Bsz[MAX_TIGHTS]; int nBt = 0;
+    uint32_t Bt[MAX_TIGHTS + 1]; uint8_t Bsz[MAX_TIGHTS + 1]; int nBt = 0;
     // Include pB itself (size 0)
     Bt[nBt] = pA; Bsz[nBt++] = 0;
     for (int i = 0; i < B->n_tights; i++) {
         if ((B->tights[i] & pB) == pB) {
+            if (nBt >= MAX_TIGHTS + 1) {
+                fprintf(stderr, "ERROR: Bt capacity exceeded in external merge\n");
+                exit(2);
+            }
             Bt[nBt] = remap_mask(B->tights[i], mapB);
             Bsz[nBt++] = B->tight_sz[i];
         }
@@ -459,42 +464,25 @@ static Cluster *try_external_merge(const Cluster *A, int u0, int v0, const Clust
     }
 
     Cluster *out = (Cluster*)malloc(sizeof(Cluster));
+    if (!out) { fprintf(stderr, "ERROR: out of memory in try_external_merge\n"); exit(2); }
     *out = tmp;
     return out;
 }
 
-// Fast exact internal_merge check via DFS over edge subsets!
-// Any set T' of i edges (1 <= i <= k) on i+3 vertices containing both u and v:
-// Wait: iterate over subsets of edges? Even simpler:
-// Let's check exact tight sets after identifying u and v:
-// Every edge subset S_E of size 1 <= i <= k whose vertex union (after merging v->u) has size <= i+2
-// MUST have old vertex union of size <= i+3 containing BOTH u and v!
-// Wait: in fact, in a G_k-free graph with C(u,v)={0}, any such edge subset F' of size i <= k
-// has |V(F')| == i + 3 (if it contains u and v), or |V(F')| == i + 2 (if it contains only one of u, v, which is ALREADY an old tight set!).
-// Wait: to find ALL sets T' of size i+3 containing u, v with >= i edges:
-// Every subset of edges E' of size i (1 <= i <= k) has |V(E')| >= i + 2.
-// If E' has a vertex outside {u,v} only? No, we need u, v in T' (possibly isolated in E'!).
-// Case 1: u or v not in V(E'): then E' has i edges on i+2 vertices -> ALREADY in A->tights! (just remap!)
-// Case 2: BOTH u and v in V(E'), and |V(E')| == i + 3!
-//   Then EVERY connected component of E' has |V| >= |E| + 2.
-//   Since sum (|V_c| - |E_c|) = 3, E' MUST be CONNECTED (single component with |V| = |E| + 3)!
-//   So we just DFS connected edge subsets starting from edges containing u, keeping track of (edge_count i, vertex_mask vm):
-//   Wait: in a connected component built edge-by-edge (always adding an edge meeting vm), can |vm| - i exceed 3?
-//   Adding an edge sharing 1 vertex increases |vm| - i by +1; sharing 2 vertices by 0; sharing 3 vertices by -1!
-//   Even simpler: in the merged graph (N-1 vertices), find ALL tight sets containing w = mapping[u]
-//   by DFS over CONNECTED edge subsets containing w! Wait: can a tight set of size i in the merged graph be DISCONNECTED?!
-//   NO! If a tight set T in the merged graph had >= 2 components (one containing w with a edges and >= a+2 verts,
-//   another avoiding w with b edges and >= b+2 verts), then |T| >= a+b+4 > (a+b)+2!
-//   WAIT A SECOND!! Even if the merged graph has a k-configuration with >= 2 components, EVERY component with < k edges
-//   is G_k-free so has >= e_c + 2 verts; thus ANY tight set (|V| <= |E| + 2, |E| <= k) in the merged graph MUST be CONNECTED
-//   AND EVERY subset of edges in it must... wait: can a tight set have an isolated vertex? Only if |V|-1 has |E| edges -> l^- config!
-//   For 1 <= i <= k, ANY minimal witness of a k-config or tight set of size i containing w is CONNECTED (no isolated vertices)!
-//   Wait: in a tight set of size i (i+2 vertices) containing w, if we add edges one-by-one maintaining connectedness,
-//   could an intermediate prefix have excess > 3? In a graph of m <= 25 edges, we can simply branch on edges meeting vm
-//   with pruning: at step t (remaining budget = k - i edges), each future edge reduces excess by at most 1 (only if all 3 verts in vm!),
-//   actually an edge meeting vm in 3 verts is rare; even simpler, excess can drop by at most (k - i)!!
-//   YES!! That pruning `popcnt(vm) - i - 2 <= (k - i)` (i.e. `popcnt(vm) <= k + 2`!!) IS 100% EXACT!!
-//   BECAUSE ANY FINAL SET OF <= k EDGES ON <= k+2 VERTICES HAS `popcnt(vm) <= k + 2` AT EVERY INTERMEDIATE STEP!!
+/* Exact internal-gluing check via connected-subset DFS around the identified vertex w:
+ * 1. Before identifying u and v, S_A(uv) = empty, so no l^- configuration (l < k) can form
+ *    in the quotient (such a configuration would lift to an l-tight set containing {u, v}).
+ * 2. Every newly created tight set (1 <= l < k, |V| = l+2) or k-configuration (|V| <= k+2)
+ *    must contain the identified vertex w.
+ * 3. Every such support is connected: two components would contribute >= 2 + 2 = 4 vertices
+ *    above their total edge count, exceeding |E| + 2.
+ * 4. Every connected edge subset of size <= k can be built edge-by-edge starting from an
+ *    edge incident to w, always adjoining an edge intersecting the current vertex support vm.
+ * 5. Any prefix of an edge subset with |V| <= k+2 satisfies |vm| <= k+2 monotonically.
+ * 6. Sibling exclusion (cur_forbid): at each node, picking the earliest index j belonging
+ *    to a target connected extension guarantees all earlier touching edges lie outside that
+ *    extension, so forbidding them in subsequent sibling branches preserves 100% completeness.
+ */
 
 typedef struct {
     int N, m, k;
@@ -518,7 +506,13 @@ static void dfs_conn(IntDFS *d, int ec, uint32_t vm, uint64_t used, uint64_t for
         }
         int dup = 0;
         for (int j = 0; j < d->n_found; j++) if (d->found[j] == vm) { dup = 1; break; }
-        if (!dup && d->n_found < MAX_TIGHTS) d->found[d->n_found++] = vm;
+        if (!dup) {
+            if (d->n_found >= MAX_TIGHTS) {
+                fprintf(stderr, "ERROR: IntDFS MAX_TIGHTS (%d) exceeded\n", MAX_TIGHTS);
+                exit(2);
+            }
+            d->found[d->n_found++] = vm;
+        }
     }
     if (ec == d->k) return;
     uint64_t cur_forbid = forbid;
@@ -557,25 +551,13 @@ static Cluster *try_internal_merge(const Cluster *A, int u, int v) {
         if (tmp.m == prev_m) return NULL; // duplicate edge!
     }
 
-    // Check canonical FIRST? Wait: check if G_k-free via dfs_conn FIRST (super fast!)
-    // Actually check ht_contains first if canonicalize is cheaper, wait: if tmp is NOT G_k-free,
-    // it will never be in ht anyway! So check dfs_conn FIRST (takes ~5 microseconds)!
     IntDFS idfs;
     idfs.N = N; idfs.m = tmp.m; idfs.k = G_K;
-    memcpy(idfs.edges, tmp.edges, tmp.m * sizeof(uint32_t));
+    memcpy(idfs.edges, tmp.edges, (size_t)tmp.m * sizeof(uint32_t));
     idfs.found_k = 0;
     idfs.n_found = 0;
     dfs_conn(&idfs, 0, (1U << w), 0ULL, 0ULL);
     if (idfs.found_k) return NULL;
-
-    // Also check if ANY edge subset containing w with ec < k and vc == ec+2 wasn't connected?
-    // Proof it MUST be connected: every component avoiding w has >= e_c + 2 verts (since A is G_k-free!),
-    // and the component containing w has >= e_w + 2 verts (unless it is already forbidden, which dfs_conn catches!).
-    // So if there were >= 2 components, total verts >= (e_1 + 2) + (e_2 + 2) = ec + 4 > ec + 2!
-    // What if w has 0 edges in the tight set? Then that tight set avoids w, already in A->tights!
-    // Wait: what about a 1-vertex-extended tight set (taking an old tight set avoiding w + adding w)?
-    // That has vc = ec + 3 > ec + 2, NOT tight!
-    // So dfs_conn finds 100% of ALL new tight sets containing w AND 100% of all new k-configs or l^- configs!
 
     canonicalize_cluster(&tmp);
     if (ht_contains(&tmp)) return NULL;
@@ -593,6 +575,7 @@ static Cluster *try_internal_merge(const Cluster *A, int u, int v) {
     }
 
     Cluster *out = (Cluster*)malloc(sizeof(Cluster));
+    if (!out) { fprintf(stderr, "ERROR: out of memory in try_internal_merge\n"); exit(2); }
     *out = tmp;
     return out;
 }
@@ -639,10 +622,10 @@ static int get_pair_orbits(const Cluster *g, uint16_t req_mask, Pair out[MAXN * 
 }
 
 
-static int *rule_left_ids[16];
-static int rule_left_cnt[16];
-static int *rule_right_ids[16];
-static int rule_right_cnt[16];
+static int *rule_left_ids[MAX_RULES];
+static int rule_left_cnt[MAX_RULES];
+static int *rule_right_ids[MAX_RULES];
+static int rule_right_cnt[MAX_RULES];
 
 static void index_cluster_rules(int id, Cluster *g, Rule *rules, int n_rules) {
     Pair tmp[MAXN * MAXN];
@@ -675,44 +658,70 @@ static uint16_t parse_subset(const char *s) {
 }
 
 int main(int argc, char **argv) {
-    if (argc < 4) {
+    if (argc < 5) {
         fprintf(stderr, "Usage: %s <k> <max_clusters> <out_file> <rule1> [<rule2> ...]\n", argv[0]);
-        fprintf(stderr, "Example rule format: 1|1 1|2 2|2 24|35\n");
+        fprintf(stderr, "Example: %s 8 20000 clusters_C1_5683.txt \"1|1\" \"1|2\" \"2|2\"\n", argv[0]);
         return 1;
     }
     G_K = atoi(argv[1]);
+    if (G_K < 3 || G_K > MAXK) {
+        fprintf(stderr, "ERROR: unsupported k=%d (must satisfy 3 <= k <= %d)\n", G_K, MAXK);
+        return 1;
+    }
     int max_c = atoi(argv[2]);
+    if (max_c < 1 || max_c > 5000000) {
+        fprintf(stderr, "ERROR: invalid max_clusters=%d (must satisfy 1 <= max_clusters <= 5000000)\n", max_c);
+        return 1;
+    }
     const char *out_path = argv[3];
 
-    Rule rules[64];
+    Rule rules[MAX_RULES];
     int n_rules = 0;
     for (int i = 4; i < argc; i++) {
+        if (n_rules >= MAX_RULES) {
+            fprintf(stderr, "ERROR: too many rules (max %d)\n", MAX_RULES);
+            return 1;
+        }
         const char *bar = strchr(argv[i], '|');
         if (!bar) { fprintf(stderr, "Bad rule: %s\n", argv[i]); return 1; }
         char left[32], right[32];
         size_t llen = (size_t)(bar - argv[i]);
+        size_t rlen = strlen(bar + 1);
+        if (llen == 0 || llen >= sizeof(left) || rlen == 0 || rlen >= sizeof(right)) {
+            fprintf(stderr, "Bad rule length: %s\n", argv[i]);
+            return 1;
+        }
         memcpy(left, argv[i], llen); left[llen] = 0;
-        strcpy(right, bar + 1);
+        memcpy(right, bar + 1, rlen + 1);
         rules[n_rules].left_mask = parse_subset(left);
         rules[n_rules].right_mask = parse_subset(right);
         n_rules++;
     }
 
     cap_clusters = max_c + 10;
-    clusters = (Cluster**)malloc(cap_clusters * sizeof(Cluster*));
-    ht_next = (int*)malloc(cap_clusters * sizeof(int));
+    clusters = (Cluster**)malloc((size_t)cap_clusters * sizeof(Cluster*));
+    ht_next = (int*)malloc((size_t)cap_clusters * sizeof(int));
+    if (!clusters || !ht_next) {
+        fprintf(stderr, "ERROR: out of memory allocating cluster table\n");
+        return 1;
+    }
     for (int i = 0; i < HT_SIZE; i++) ht_head[i] = -1;
 
     // Seed single edge (0,1,2)
     Cluster *start = (Cluster*)calloc(1, sizeof(Cluster));
+    if (!start) { fprintf(stderr, "ERROR: out of memory allocating seed cluster\n"); return 1; }
     start->N = 3;
     add_edge(start, 0, 1, 2);
     init_pairs_c(start);
     add_tight(start, 7);
     canonicalize_cluster(start);
     for (int r = 0; r < n_rules; r++) {
-        rule_left_ids[r] = (int*)malloc(cap_clusters * sizeof(int));
-        rule_right_ids[r] = (int*)malloc(cap_clusters * sizeof(int));
+        rule_left_ids[r] = (int*)malloc((size_t)cap_clusters * sizeof(int));
+        rule_right_ids[r] = (int*)malloc((size_t)cap_clusters * sizeof(int));
+        if (!rule_left_ids[r] || !rule_right_ids[r]) {
+            fprintf(stderr, "ERROR: out of memory allocating rule index arrays\n");
+            return 1;
+        }
         rule_left_cnt[r] = 0;
         rule_right_cnt[r] = 0;
     }
@@ -841,6 +850,10 @@ int main(int argc, char **argv) {
 done: ;
     double sec = (double)(clock() - t0) / CLOCKS_PER_SEC;
     printf("COMPLETE=%d TOTAL=%d MAX_N=%d TIME=%.3fs\n", !capped, n_clusters, max_n, sec);
+    if (capped) {
+        fprintf(stderr, "ERROR: cluster cap (%d) reached; incomplete enumeration, refusing to write partial catalogue.\n", max_c);
+        return 1;
+    }
 
     FILE *fp = fopen(out_path, "w");
     if (!fp) { perror("fopen"); return 1; }

@@ -54,9 +54,9 @@ types. We give the rational weights and an exhaustive verification.
 \section{Introduction}\label{sec:intro}
 
 How many triples can one choose on \(n\) vertices if every ten vertices
-span at most seven of them? In the notation of Brown, Erd\H{o}s and
-S\'os~\cite{BES,SEB}, the maximum for \(n\ge 10\) is
-\(f^{(3)}(n;10,8)\). We determine its leading term.
+span at most seven of them? Following the modern convention for the
+Brown--Erd\H{o}s--S\'os problem~\cite{BES,SEB}, we denote this maximum
+for \(n\ge 10\) by \(f^{(3)}(n;10,8)\). We determine its leading term.
 
 \begin{theorem}\label{thm:main}
 The quadratic density in the \((10,8)\)-problem is
@@ -68,7 +68,7 @@ The quadratic density in the \((10,8)\)-problem is
 
 This settles Conjecture~1.3 of Pikhurko and Sun~\cite{PS}. Their
 Theorem~1.2 gives the lower bound. For the upper bound we use the
-reduction of Delcourt and Postle~\cite[Theorem~2.1]{DP}, which allows
+reduction of Delcourt and Postle~\cite[Theorems~1.2 and~2.1]{DP}, which allows
 us to forbid, in addition, \(\ell\) triples on at most \(\ell+1\)
 vertices for \(2\le\ell\le7\). We write \(\G\) for the resulting
 forbidden family, including the original obstruction on eight edges.
@@ -84,12 +84,14 @@ In particular, \(|E(G)|<3n^2/16\) for every \(n\ge1\).
 
 \subsection*{The quadratic problem}
 For \(k\ge2\), the problem with \(k\) edges on \(k+2\) vertices has
-order \(n^2\). Delcourt and Postle~\cite{DP} proved that the normalized
-extremal number has a limit \(\pi(k)\) for every \(k\). Shangguan~\cite{Sh}
-established existence for the corresponding problem in every uniformity.
-Here \(\pi(r,k)\) denotes the limit with \(r\)-edges and
-\((r-2)k+2\) vertices in the forbidden configuration, so
-\(\pi(k)=\pi(3,k)\).
+order \(n^2\). Delcourt and Postle~\cite[Theorem~1.2]{DP} proved that
+the normalized extremal number has a limit \(\pi(k)\) for every such
+\(k\). More generally, let \(\pi(r,k)\) denote the corresponding limit
+for \(k\) edges of size \(r\) on at most \((r-2)k+2\) vertices, so
+\(\pi(k)=\pi(3,k)\). Shangguan~\cite[Theorem~3]{Sh} proved existence
+for all \(r\ge3\) and \(k\ge3\). For \(k=2\), no pair of vertices
+may occur in two edges, so existence follows from asymptotically
+optimal packings of pairs by \(r\)-sets.
 
 The first values illustrate the distinction between even and odd \(k\).
 Brown, Erd\H{o}s and S\'os~\cite{BES,SEB} observed that \(\pi(2)=1/6\),
@@ -108,7 +110,7 @@ quadratic densities for all \(r\ge4\) and showed that
 \(\pi(k)=1/5\) for every odd \(k\ge3\). This left \(k=8\) as the
 first outstanding case for triples.
 
-The general bound of Delcourt and Postle~\cite{DP} gives
+The general bound of Delcourt and Postle~\cite[Theorem~1.3]{DP} gives
 \(\pi(8)\le7/30\), and the results of Chao, Huang and
 Liu~\cite[Theorems~2.3 and~2.4]{CHL} imply \(\pi(8)\le1/5\).
 Bodn\'ar, Pikhurko, Sun, Wang and Zeng~\cite{BPSWZ} independently
@@ -126,9 +128,9 @@ Bodn\'ar et al.~\cite[Section~4 and Appendix~A]{BPSWZ} assigns weight
 according to the sizes of the small configurations through the pair,
 called its claims. Their three merging rules give \(5{,}683\) cluster
 types and an optimum of \(13272/5053\), strictly below \(8/3\).
-Adding a recursive merge whenever one cluster claims \(1\) and the
-other claims \(3\) produces arbitrarily large clusters. For the rule
-\(2\mid3\), their partial enumeration already reached more than
+As Bodn\'ar et al.~\cite[Section~5]{BPSWZ} show, adding the recursive
+rule \(1\mid3\) produces arbitrarily large clusters. For \(2\mid3\),
+their partial enumeration already produced clusters with more than
 \(100\) vertices.
 
 The obstruction can be seen at a single pair. In our first weighting,
@@ -154,9 +156,13 @@ three-element edges. For a set \(D\) of edges put
 We abbreviate the unordered pair \(\{x,y\}\) to \(xy\) and put
 \([s]=\{1,\ldots,s\}\).
 
-The function \(f^{(3)}(n;s,k)\) is the maximum number of edges in an
-\(n\)-vertex \(3\)-graph with no \(k\) edges spanning at most \(s\)
-vertices. Set
+Following the modern convention for the Brown--Erd\H{o}s--S\'os
+problem~\cite{BES,SEB}, we write \(f^{(3)}(n;s,k)\) for the maximum
+number of edges in an \(n\)-vertex \(3\)-graph with no \(k\) edges
+spanning at most \(s\) vertices. The two original papers of 1973
+defined \(f\) as the minimum number of edges forcing such a
+configuration, one more than our maximum. This difference does not
+affect the quadratic limit
 \[
   \pi(k)=\lim_{n\to\infty}\frac{f^{(3)}(n;k+2,k)}{n^2}.
 \]
@@ -165,13 +171,16 @@ An \(\ell^-\)-configuration consists of \(\ell\) edges on at most
 consists of eight edges on at most ten vertices. Let \(\G\) be the
 family of all these configurations, and let \(\ex(n;\G)\) be the
 maximum size of an \(n\)-vertex \(3\)-graph containing none of them.
-Delcourt and Postle~\cite[Theorem~2.1]{DP} prove equality of the two
-corresponding upper limits (see also Shangguan~\cite[Lemma~5]{Sh}).
-We use the direction
+Delcourt and Postle~\cite[Theorems~1.2 and~2.1]{DP} prove that the two
+normalized extremal numbers have the same limit. We use the direction
 \begin{equation}\label{eq:reduction}
   \pi(8)\le \limsup_{n\to\infty}\frac{\ex(n;\G)}{n^2}.
 \end{equation}
-This is an asymptotic assertion. The additional exclusions in
+Shangguan~\cite[Lemma~5]{Sh} also gives~\eqref{eq:reduction} directly.
+For \(r=3\) and \(k=8\), his auxiliary extremal function imposes the
+additional condition that each vertex have degree zero or at least
+eight, so it is bounded above by \(\ex(n;\G)\).
+The reduction is asymptotic. The additional exclusions in
 Theorem~\ref{thm:finite} are used throughout the finite argument.
 
 Fix a \(\G\)-free \(G\). Following~\cite{GKLPS,BPSWZ}, for
@@ -517,16 +526,26 @@ possibilities contradict freeness. Thus the union is precisely the
 external gluing along \(p\).
 \end{proof}
 
-Conversely, each gluing in \(\C_2\) can occur as a matched cluster.
-Indeed, every member of \(\C_1\) can be built by first-phase merges
-on its own edges. This follows inductively for an external gluing.
-For an internal gluing, project the previous sequence of merges to
-the quotient. The map is bijective on edges and preserves each
-witness used for a merge, since its claimed pair cannot collapse
-by the zero-claim requirement. Thus one can build the two sides
-separately. They meet only at the glued pair, which is eligible
-on just one side. They form a terminal first partition of their
-union and can be matched in Phase~2.
+Conversely, every gluing in \(\C_2\) can occur as a matched cluster.
+We include the argument for completeness. Theorem~\ref{thm:finite}
+needs only the coverage proved in Lemma~\ref{lem:third}.
+
+First, every member of \(\C_1\) can be built by Phase~1 merges on its
+own edges. Induct on its construction. For an external gluing, build
+the two sides separately and merge them at the chosen eligible pair.
+For an internal gluing \(J\to J/(u=v)\), project the earlier merges
+to the quotient. The quotient map is bijective on edges, hence injective
+on the edge set of every earlier part. No earlier merge pair can be
+\(uv\), since its positive claims would persist in \(J\), contrary to
+\(S_J(uv)=\varnothing\). Each witness therefore retains its claimed
+pair and its distinct edges, and its support cannot grow. Every
+projected part is \(\G\)-free as a subgraph of the accepted quotient.
+
+Now build the two sides of a gluing in \(\C_2\) separately. Their
+supports intersect precisely in the glued pair \(p\), so there is no
+other candidate for a common eligible pair. By~\eqref{eq:six}, \(p\)
+is eligible on just one side. The two parts therefore form a terminal
+first partition of their union and can be matched in Phase~2.
 
 The number of choices of roots, counting the two sides in the order
 displayed in~\eqref{eq:six} and before choosing the endpoint bijection,
@@ -552,7 +571,7 @@ uniformity and the edge count. None is \(\G\)-free, in agreement with
 the same \(m+1\) vertex argument.
 
 
-\subsection{The weighting inequality}
+\subsection{The weighting inequality}\label{sec:weight}
 
 For a set \(S\subseteq[7]\) put \(S^0=S\cup\{0\}\).
 Consider two finite multisets \(\A,\B\) of subsets of \([7]\),
@@ -833,55 +852,133 @@ The reverse inequality is Theorem~1.2 of Pikhurko and Sun~\cite{PS}.
 
 \subsection{Reproducing the finite calculations}
 
-In \texttt{verify/}, the program \texttt{bes8\_gen.c} starts from
-one triple and reproduces \texttt{clusters\_C1\_5683.txt} byte for
-byte using \(\R_8\). Each row records the order, edge count, histogram
-of \(S_F(p)\) and edge list. The histogram is indexed by the masks
-\(\sum_{j\in S}2^{j-1}\).
+\paragraph{Generating the first catalogue.}
+The following commands, run from the repository root, start with one
+triple and apply the three rules of \(\R_8\).
+{\small
+\begin{verbatim}
+cc -O3 -Wall -Wextra -Werror verify/bes8_gen.c -o bes8_gen
+./bes8_gen 8 20000 clusters_repro.txt "1|1" "1|2" "2|2"
+\end{verbatim}
+}
+The run reports \texttt{COMPLETE=1 TOTAL=5683 MAX\_N=21} followed
+by the running time and reproduces \texttt{verify/clusters\_C1\_5683.txt}
+byte for byte. Each row gives the order, edge count, histogram of
+\(S_F(p)\) indexed by \(\sum_{j\in S}2^{j-1}\), and edge list. The
+cap must strictly exceed \(5{,}683\). The generator enforces parameter
+and capacity bounds. Reaching the cap or exceeding an internal capacity
+limit causes a nonzero exit without writing a partial catalogue.
 
-The generator combines tight sets as in~\eqref{eq:external} and
-tries both endpoint bijections for each orbit of roots under known
-automorphisms. Hashing the signatures in colour refinement is safe.
-A collision merely leaves a coarser class for subsequent branching,
-and the final comparison uses full lists of triples.
+For external gluings the generator takes representatives of root
+orbits under known automorphisms, tries both endpoint bijections and
+combines tight sets as in~\eqref{eq:external}. In colour refinement
+a hash collision can only leave a coarser class for branching. The
+final comparison uses the full lists of triples.
 
-One can also check closure directly on the finished list. Group all
-eligible roots by mask. Take unordered pairs of roots with repetition,
-discarding the mask pairs that fail~\eqref{eq:external}. Before any
-symmetry reduction, \(57{,}701\) choices remain, giving \(115{,}402\)
-endpoint assignments. For internal gluings there are \(142{,}239\)
-roots with empty positive claim set. The eleven-vertex test of
-Section~\ref{sec:firstenum} leaves \(2{,}058\) identifications.
-All outputs occur in the list. The external gluings give \(5{,}561\)
-types and the internal ones give \(505\), with \(384\) common to
-both. Together with the single edge these account for all
-\(1+5{,}561+505-384=5{,}683\) types. This checks generation as well
-as closure. Parents of an external gluing have fewer edges. The parent
-of an internal gluing has the same number of edges and one more vertex.
-Induction on \((e(F),-v(F))\) in lexicographic order on this finite
-list recovers every row from the single edge.
+For an internal gluing \(J\to J/(u=v)\), let \(w\) be the identified
+vertex. By Section~\ref{sec:firstenum}, \(S_J(uv)=\varnothing\) rules
+out a new forbidden configuration on fewer than eight edges. Tight
+sets avoiding \(w\) are inherited. Every new tight set or forbidden
+configuration contains \(w\) and is connected. Indeed, if it had two
+or more components, each would have at most seven edges and at least
+two more vertices than edges. The total excess would be at least
+four, whereas the sets sought have excess at most two.
 
-The separate program \texttt{audit\_all\_5683.c} recomputes freeness,
-the entire histogram and \(\Delta_1\) from each edge list. It enumerates
-subsets of up to eight edges and stops extending a subset once its
-support exceeds ten vertices. Support can only increase, so no forbidden
-configuration or positive claim witness is lost.
-The file \texttt{bes8\_cert.json} contains the two arrays of numerators.
-Using them, \texttt{verify\_proof.py} checks the first catalogue,
-reconstructs the active roots and both gluings of every compatible root
-pair, and computes claims on the labelled unions directly from edge
-subsets. It also checks the vertex identifications on the representatives
-and performs the multiset search of Section~\ref{sec:pair}. All
-inequalities use integer arithmetic.
+The depth-first search starts at \(\{w\}\). It branches over unused
+edges meeting the current support, excluding each tried edge from
+subsequent sibling branches. Fix a connected target through \(w\)
+with at most eight edges on at most ten vertices. At each node on
+the way to this target, choose the first available target edge
+meeting the support. Connectivity supplies such an edge until the
+target is complete. All earlier touching edges skipped at that node
+lie outside the target, so the exclusions preserve this path. Its
+support grows monotonically within the target and never exceeds ten
+vertices.
 
-As a cross-check on Phase~1, we recovered the optimum
-\(13272/5053\) of the original one-weight program
-of~\cite[Appendix~A]{BPSWZ} on the regenerated catalogue, checking
-primal and dual feasibility over the rationals. An optimal weighting
-has exactly the \(22\) equality types in the ancillary list of
-\cite{BPSWZ}, compared up to isomorphism. This comparison concerns
-the earlier weighting. The proof of Theorem~\ref{thm:finite} uses
-only feasibility of the two weights printed here.
+\paragraph{Checking closure and generation.}
+Run \texttt{python3 verify/verify\_proof.py} with Python 3.8 or later
+and a C compiler. The script uses only the standard library. It
+compiles and runs both C auditors and requires both to pass. All
+proof-critical Python checks use explicit exceptions, so \texttt{-O}
+cannot disable them as it would \texttt{assert} statements.
+
+The standalone auditor \texttt{verify/audit\_closure.c} recomputes
+freeness and claims from the edge lists and checks that the \(5{,}683\)
+rows are pairwise non-isomorphic. Neither gluing search prunes roots
+by automorphisms. Among the \(208{,}579\) eligible roots, \(57{,}701\)
+unordered pairs with repetition satisfy~\eqref{eq:external}. Trying
+both bijections gives \(115{,}402\) oriented external gluings of \(5{,}561\)
+types. Of the \(142{,}239\) roots with empty positive claim set,
+\(2{,}058\) give valid internal identifications of \(505\) types.
+Every output belongs to the catalogue, and \(384\) types occur both
+ways. Including the single edge leaves no row unreached, since
+\(1+5{,}561+505-384=5{,}683\). External gluing increases the edge
+count of either parent. Internal gluing preserves it and removes one
+vertex. Lexicographic induction on \((e(F),-v(F))\) in this finite
+list therefore recovers every row from the single edge.
+
+The second auditor \texttt{verify/audit\_all\_5683.c} recomputes
+freeness, the full claim histogram and \(\Delta_1\) for each row.
+It scans subsets of up to eight edges, pruning only when the support
+exceeds ten vertices. No extension can decrease the support.
+Using the two arrays in \texttt{bes8\_cert.json}, the Python script
+checks the first weight sums, reconstructs the active roots and both
+orientations of every match, and checks the second weight sums on
+the labelled unions. It tests all vertex identifications on the
+representatives and runs the exhaustive search of Section~\ref{sec:pair}.
+All these inequalities are checked in integer arithmetic.
+
+The field \texttt{pair\_constraints\_count} in the certificate counts
+constraints before the weights are fixed. Start with both types of
+all \(116\) masks outside \(\Infam\). Since \(W_2\le W_1\), discard a
+multiset whenever changing a type~\(2\) entry to type~\(1\) preserves
+admissibility. The inclusion-maximal remaining multisets give
+\(39+222+16=277\) constraints of lengths one, two and three. The
+verifier skips both reductions and counts all \(176\) admissible
+multisets of positive entries of the final weights, including the empty one.
+
+\paragraph{The earlier one-weight optimum.}
+For comparison, consider the program of
+Bodn\'ar et al.~\cite[Appendix~A]{BPSWZ} on \(\C_1\).
+It requires a single nonnegative weight function \(W\), zero on
+\(\Infam\), to give each cluster \(F\) weight at least \(t e(F)\).
+Each multiset satisfying (a) and (c) of Section~\ref{sec:weight}
+has weight at most one. With the digit notation of
+Table~\ref{tab:weights} and catalogue rows numbered from one, use
+the following four cluster inequalities.
+\[
+\begin{array}{rrrl}
+\text{Row}&e(F)&\text{Multiplier}&\text{Weight of }F\\ \hline
+12   &4&198&4W(4)+W(24)+10W(124)\\
+754  &5&720&4W(35)+W(135)+12W(1235)\\
+854  &6&60 &12W(46)+W(246)+15W(1246)\\
+1767 &7&43 &6W(357)+18W(12357)
+\end{array}
+\]
+For the eight \(\R_8\)-admissible multisets \(L\) below, use the
+pair constraints \(\sum_{S\in L}W(S)\le1\).
+\[
+\begin{array}{lr@{\qquad}lr}
+\text{Multiset}&\text{Multiplier}&\text{Multiset}&\text{Multiplier}\\ \hline
+1235       &7{,}848 &(124,35)  &1{,}980\\
+12357      &774     &(35,1246) &900\\
+(4,1235)   &792     &(135,46)  &720\\
+(24,357)   &198     &(246,357) &60
+\end{array}
+\]
+Sum each group with the indicated multipliers. Every \(W(S)\) with
+\(S\notin\Infam\) has the same coefficient in both sums, for example
+\(4\cdot720=1{,}980+900\) for \(W(35)\). Cancelling gives
+\[
+  (198\cdot4+720\cdot5+60\cdot6+43\cdot7)t
+       =5{,}053t\le13{,}272.
+\]
+The script \texttt{verify\_proof.py} checks admissibility and every
+coefficient of this dual certificate. The ancillary weights
+of~\cite{BPSWZ} attain \(t=13272/5053\). We checked their feasibility
+over the rationals and recovered the \(22\) equality types in the
+ancillary list up to isomorphism. Theorem~\ref{thm:finite} uses only
+the two weights in Table~\ref{tab:weights}.
 
 \subsection{The formal statement and its hypotheses}
 
@@ -897,12 +994,12 @@ decoded rows of \texttt{C1}. The conclusions are
          n\ge1\ \Longrightarrow\ 16|E|<3n^2 .
 \]
 
-Lean proves the addition lemma, existence of the two partitions,
-uniqueness of the first, preservation of the small claims, the
-intersection assertion for tight parts of the permitted sizes and
-the two-phase weighting inequality. Uniqueness allows the partition
-in the catalogue hypothesis to be used with the constructed matching.
-The finite checks in the formal proof have the following scope.
+Lean proves the addition lemma, existence of both partitions,
+uniqueness of the first, preservation of small claims, the intersection
+assertion for tight parts of the permitted sizes and the two-phase
+weighting inequality. Uniqueness identifies the partition in the
+hypothesis with that used for the matching. The finite checks have
+three parts.
 
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item For all \(5{,}683\) rows, a bit table has one position for each
@@ -925,28 +1022,22 @@ three. An induction on the search, together with removal of zero
 weights, gives the inequality for arbitrary finite index sets.
 \end{enumerate}
 
-Three steps lie outside this Lean theorem. The implication from
-freeness to \texttt{CatalogueHyp C1 E} uses
-Proposition~\ref{prop:coverage} and the exhaustive closure calculation
-of Section~\ref{sec:firstenum}. The asymptotic reduction
-\eqref{eq:reduction} and the matching lower bound of
-Pikhurko and Sun~\cite[Theorem~1.2]{PS} are the two external results
-used to pass to Theorem~\ref{thm:main}.
+Three steps lie outside Lean. First, Proposition~\ref{prop:coverage}
+and the closure and generation audit establish \texttt{CatalogueHyp C1 E}
+for every \(\G\)-free \(3\)-graph. Second, Delcourt and
+Postle~\cite[Theorems~1.2 and~2.1]{DP} give the asymptotic
+reduction~\eqref{eq:reduction}. Third, Pikhurko and
+Sun~\cite[Theorem~1.2]{PS} give the lower bound \(\pi(8)\ge3/16\).
 
 \paragraph{Proof checking.}
-The catalogue and audit modules are generated from the reference
-data by \texttt{generate\_catalogue.py} and \texttt{generate\_gates.py}.
-The accompanying audit records a build of \(34\) files
-(\(57{,}522\) lines) with Lean 4.35.0 and Mathlib revision
-\texttt{56a00585}. The build treated warnings as errors and reported
-none. The proof uses no \texttt{sorry}, custom axioms or
+The recorded build with Lean 4.35.0 and Mathlib revision
+\texttt{56a00585} passed with warnings treated as errors.
+The proof uses no \texttt{sorry}, custom axioms or
 \texttt{native\_decide}. Its only axioms are \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. Three separate
-external checks accepted the same proof-term export of
-\(24{,}190\) declarations. Both \texttt{leanchecker} and
-\texttt{leanchecker-paranoid} replayed it in \texttt{-{}-from-export}
-mode, and the independent Rust checker \texttt{nanoda\_bin} checked
-all \(24{,}190\) declarations with zero errors.
+\texttt{Classical.choice} and \texttt{Quot.sound}. The same proof-term
+export was replayed independently by \texttt{leanchecker},
+\texttt{leanchecker-paranoid} and the Rust checker
+\texttt{nanoda\_bin}, all with zero errors.
 
 \section{Concluding remarks}\label{sec:end}
 
@@ -960,11 +1051,17 @@ bounded number of such matching steps can again produce sharp
 weights while keeping the families of clusters finite.
 
 \paragraph{Data and code availability.}
-The companion repository contains the catalogues, weight certificate,
-verification programs and Lean sources.
+The catalogues, weight certificate, verification programs and Lean
+sources are available in the companion repository. The file
+\texttt{lean/README.md} explains how to regenerate the catalogue and
+audit modules.
 \begin{center}
 \small\url{https://github.com/zxcipo753/brown-erdos-sos-ten-eight-three-sixteenths}
 \end{center}
+\noindent
+Zenodo archives the source bundle and compressed proof-term export
+under the permanent, version-independent concept DOI
+\url{https://doi.org/10.5281/zenodo.25168928}.
 
 \paragraph{Author contributions and use of AI.}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
@@ -994,6 +1091,7 @@ M.~Delcourt and L.~Postle,
 \emph{The limit in the \((k+2,k)\)-problem of Brown, Erd\H{o}s and
 S\'os exists for all \(k\ge2\)},
 Proc. Amer. Math. Soc. \textbf{152} (2024), 1881--1891.
+\arxiv{2210.01105}.
 
 \bibitem{Glock}
 S.~Glock,
@@ -1002,7 +1100,7 @@ Bull. Lond. Math. Soc. \textbf{51} (2019), no.~2, 230--236.
 
 \bibitem{GJKKLP}
 S.~Glock, F.~Joos, J.~Kim, M.~K\"uhn, L.~Lichev and O.~Pikhurko,
-\emph{On the \((6,4)\)-problem of Brown, Erd\H{o}s and S\'os},
+\emph{On the \((6,4)\)-problem of Brown, Erd\H{o}s, and S\'os},
 Proc. Amer. Math. Soc. Ser.~B \textbf{11} (2024), 173--186.
 
 \bibitem{GKLPS}

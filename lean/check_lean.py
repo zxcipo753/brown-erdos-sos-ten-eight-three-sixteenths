@@ -134,7 +134,7 @@ def source_audit():
                  '[[lean_lib]]', 'defaultTargets = ["BESPi8"]'):
         require(flag in config.splitlines(), "Missing config setting " + flag)
     manifest = ROOT / "lake-manifest.json"
-    require(sha256(manifest) == "2d3ee2fccfad378b3904e24a8e0a9fd10880c779da47ced7d5a50b379aacaf31", "Reference manifest differs")
+    require(sha256(manifest) == "1b22212236a2d75472fb85958a6b9ac618033acbafe27ddb05cb3507764db95e", "Reference manifest differs")
     package = ROOT / PACKAGE
     for path in files:
         body = path.read_text(encoding="utf-8")
