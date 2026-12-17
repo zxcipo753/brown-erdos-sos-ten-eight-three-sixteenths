@@ -1,6 +1,7 @@
 module
 
 public import BESPi8.SpecGates
+public import BESPi8.CatalogueClosure
 
 @[expose] public section
 
@@ -198,6 +199,25 @@ theorem bes_pi8_upper_bound_from_C1 : SpecGate.bes_pi8_upper_bound_from_C1 := by
   · exact fun c hc => real_row (cert_all_C2_valid c hc)
   · exact real_pair
 
+theorem bes_pi8_catalogue_coverage : SpecGate.bes_pi8_catalogue_coverage :=
+  fun _ _ G hu hf => catalogue_coverage_aux G hu hf
+
+theorem bes_pi8_finite_upper_bound : SpecGate.bes_pi8_finite_upper_bound :=
+  fun n E hu hf => bes_pi8_upper_bound_from_C1 n E hu hf (bes_pi8_catalogue_coverage (Fin n) E hu hf)
+
+theorem bes_pi8_asymptotic_upper_bound : SpecGate.bes_pi8_asymptotic_upper_bound :=
+  have hfin : ∀ (m : ℕ) (F : Graph (Fin m)), Uniform F → IsG8Free F → 1 ≤ m → 16 * F.card < 3 * m ^ 2 :=
+    fun m F hu hf hm => (bes_pi8_finite_upper_bound m F hu hf).2 hm
+  ⟨asymptotic_upper_bound_of_finite hfin,
+   f3_10_8_upper_bound_of_finite hfin,
+   f3_10_8_limsup_le_of_finite hfin⟩
+
+theorem bes_pi8_limit_of_lower_bound : SpecGate.bes_pi8_limit_of_lower_bound :=
+  f3_10_8_tendsto_of_lower_bound (fun m F hu hf hm => (bes_pi8_finite_upper_bound m F hu hf).2 hm)
+
+theorem one_weight_lp_dual_barrier : SpecGate.one_weight_lp_dual_barrier :=
+  one_weight_lp_dual_barrier_aux
+
 -- A nonempty input witnessing the catalogue hypothesis without any closure theorem.
 theorem catalogue_example :
     ∃ E : Graph (Fin 3), Uniform E ∧ IsG8Free E ∧ CatalogueHyp C1 E ∧ E.card = 1 := by
@@ -216,23 +236,9 @@ theorem catalogue_example :
     · intro S hs h
       have hle := card_le_card hs
       omega
-  · have hq : PhaseOne E {E} := by
-      refine ⟨⟨by simp,?_,?_⟩,?_,?_⟩
-      · intro A ha
-        rw [mem_singleton.mp ha]
-        exact singleton_nonempty _
-      · intro A ha B hb hn
-        exact (hn ((mem_singleton.mp ha).trans (mem_singleton.mp hb).symm)).elim
-      · intro A ha
-        rw [mem_singleton.mp ha]
-        exact fun _ base _ => base e
-      · intro A ha B hb hn
-        exact (hn ((mem_singleton.mp ha).trans (mem_singleton.mp hb).symm)).elim
-    refine ⟨{E},hq,?_⟩
-    intro A ha
-    rw [mem_singleton.mp ha]
-    have hc : 0x208023 ∈ C1 := participants_in_book 0x208023 (by decide)
-    have he : relabel Fin.val ({univ} : Graph (Fin 3)) = graphOf 0x208023 := by decide +kernel
-    exact ⟨0x208023,hc,Fin.val,Fin.val_injective.injOn,he⟩
+  · exact bes_pi8_catalogue_coverage (Fin 3) E
+      (fun a ha => by rw [mem_singleton.mp ha]; exact Finset.card_fin 3)
+      ⟨fun S hs h _ => by have := card_le_card hs; omega,
+       fun S hs h => by have := card_le_card hs; omega⟩
 
 end BESPi8

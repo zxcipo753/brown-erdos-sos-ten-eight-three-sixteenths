@@ -14,6 +14,13 @@ let('sparse8','''
 let sparse8 {V : Type} [DecidableEq V] (F : Finset (Finset V)) :=
   (∀ S ⊆ F, 2 ≤ S.card → S.card ≤ 7 → S.card + 2 ≤ (supportOf S).card) ∧
   (∀ S ⊆ F, S.card = 8 → 11 ≤ (supportOf S).card)''')
+let('tenEightFree','''
+let tenEightFree {V : Type} [DecidableEq V] (F : Finset (Finset V)) :=
+  ∀ S ⊆ F, S.card = 8 → 11 ≤ (supportOf S).card''')
+let('ex10_8','''
+let ex10_8 (n : ℕ) : ℕ :=
+  (@Finset.filter (Finset (Finset (Fin n))) (fun E => triplesOnly E ∧ tenEightFree E)
+    (fun _ => Classical.propDecidable _) univ).sup Finset.card''')
 let('witnessFor','''
 let witnessFor {V : Type} [DecidableEq V] (F : Finset (Finset V)) (p : Finset V) (j : ℕ) :=
   ∃ S ⊆ F, S.card = j ∧ (p ∪ supportOf S).card ≤ j+2''')
@@ -59,6 +66,13 @@ let lastParts {V : Type} [DecidableEq V] (G : Finset (Finset V))
   tiles G P ∧ (∀ X ∈ P, X ∈ Q ∨ coupled Q X) ∧ separate lastMerge (P ∩ Q)''')
 let('sixSevenNine','let sixSevenNine (m : ℕ) := m = 6 ∨ m = 7 ∨ m = 9')
 let('hasEntry','let hasEntry (s j : ℕ) := j == 0 || (decide (j ≤ 7) && s.testBit (j-1))')
+let('r8PairCap','''
+let r8PairCap (w : ℕ → ℝ) (d : ℝ) :=
+  ∀ (ι : Type) (I : Finset ι) (s : ι → ℕ),
+    (∀ i ∈ I, s i < 128) →
+    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → !(smallBit (s i) && smallBit (s j)) = true) →
+    (∀ a : ι → ℕ, (∀ i ∈ I, hasEntry (s i) (a i) = true) → (∑ i ∈ I, a i) ≠ 8) →
+    (∑ i ∈ I, w (s i)) ≤ d''')
 let('unboundedMask','''
 let unboundedMask (s : ℕ) :=
   !smallBit s && !((List.replicate 8 s).foldr (fun a (f : ℕ → Bool) t =>
@@ -177,7 +191,31 @@ gate('two_phase_weighting_inequality','''
   (∀ c ∈ secondBook, enough w₂ K (graphAt c)) →
   pairwiseCap w₁ w₂ D →'''+indent(conclusion,'  '))
 gate('bes_pi8_upper_bound_from_C1',conclusion)
-EXTRAS=['catalogue_example','phase_one_unique','pair_computation','catalogue_sound','c2_sound','c2_covered','participants_checked','computed_eq','free_sound','tree_sound']
+gate('bes_pi8_catalogue_coverage','''
+∀ (V : Type) [DecidableEq V] (G : Finset (Finset V)), triplesOnly G → sparse8 G →
+  ∃ Q, initialParts G Q ∧ ∀ F ∈ Q, represented firstBook F''')
+gate('bes_pi8_finite_upper_bound','''
+∀ (n : ℕ) (E : Finset (Finset (Fin n))), triplesOnly E → sparse8 E →
+  8 * E.card ≤ 3 * n.choose 2 ∧ (1 ≤ n → 16 * E.card < 3 * n ^ 2)''')
+gate('bes_pi8_asymptotic_upper_bound','''
+(∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ E : Finset (Finset (Fin n)),
+  triplesOnly E → tenEightFree E → (E.card : ℝ) / (n : ℝ) ^ 2 ≤ 3 / 16 + ε) ∧
+(∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n ≥ N₀, (ex10_8 n : ℝ) / (n : ℝ) ^ 2 ≤ 3 / 16 + ε) ∧
+Filter.limsup (fun n : ℕ => (ex10_8 n : ℝ) / (n : ℝ) ^ 2) Filter.atTop ≤ 3 / 16''')
+gate('bes_pi8_limit_of_lower_bound','''
+(∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n ≥ N₀, 3 / 16 - ε ≤ (ex10_8 n : ℝ) / (n : ℝ) ^ 2) →
+  Filter.Tendsto (fun n : ℕ => (ex10_8 n : ℝ) / (n : ℝ) ^ 2) Filter.atTop (nhds (3 / 16))''')
+gate('one_weight_lp_dual_barrier','''
+∀ (w : ℕ → ℝ) (t : ℝ),
+  (∀ s < 128, 0 ≤ w s) →
+  (∀ c ∈ firstBook, enough w t (graphAt c)) →
+  r8PairCap w 1 →
+  5053 * t ≤ 13272''')
+EXTRAS=[
+  'catalogue_example','phase_one_unique','pair_computation','catalogue_sound',
+  'c2_sound','c2_covered','participants_checked','computed_eq','free_sound','tree_sound',
+  'c1_internal_closed','c1_orb_closed','c1_ext_all_compat','orbTreeOf_valid','two_graph_density_bound'
+]
 def native():
     native_data()
     out=header('Main').replace('namespace BESPi8','open Finset\nnamespace BESPi8.Audit')

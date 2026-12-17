@@ -1,0 +1,656 @@
+{
+  "archive_sha256": "c908c89887139da533d7b3b67a60cf546533924acb282ce691861469bd719c1e",
+  "axioms": {
+    "BESPi8.Audit.spec_gate_bes_pi8_asymptotic_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_bes_pi8_catalogue_coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_bes_pi8_finite_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_bes_pi8_limit_of_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_bes_pi8_upper_bound_from_C1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_cert_all_294_C2_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_cert_all_5683_C1_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_cert_all_C2_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_cert_all_pair_multisets_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_cert_d144_pair_multisets_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_cert_weight_bounds_valid": [
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_global_preservation_r8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_minkowski_sum_avoids_eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_one_weight_lp_dual_barrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_phase2_no_third_shared_vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_two_phase_partition_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.spec_gate_two_phase_weighting_inequality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.Audit.verified_bundle": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.bes_pi8_asymptotic_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.bes_pi8_catalogue_coverage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.bes_pi8_finite_upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.bes_pi8_limit_of_lower_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.bes_pi8_upper_bound_from_C1": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.c1_ext_all_compat": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.c1_internal_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.c1_orb_closed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.c2_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.c2_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.catalogue_example": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.catalogue_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.cert_all_294_C2_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.cert_all_5683_C1_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.cert_all_C2_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.cert_all_pair_multisets_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.cert_d144_pair_multisets_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.cert_weight_bounds_valid": [
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.computed_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.free_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.global_preservation_r8": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.minkowski_sum_avoids_eight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.one_weight_lp_dual_barrier": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.orbTreeOf_valid": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.pair_computation": [
+      "propext"
+    ],
+    "BESPi8.participants_checked": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.phase2_no_third_shared_vertex": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.phase_one_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.tree_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.two_graph_density_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.two_phase_partition_exists": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BESPi8.two_phase_weighting_inequality": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "build": {
+    "exit_code": 0,
+    "seconds": 7.92,
+    "warnings": 0
+  },
+  "elapsed_seconds": 30319.44,
+  "explicit_audit_targets": [
+    "BESPi8.Audit.spec_gate_bes_pi8_asymptotic_upper_bound",
+    "BESPi8.Audit.spec_gate_bes_pi8_catalogue_coverage",
+    "BESPi8.Audit.spec_gate_bes_pi8_finite_upper_bound",
+    "BESPi8.Audit.spec_gate_bes_pi8_limit_of_lower_bound",
+    "BESPi8.Audit.spec_gate_bes_pi8_upper_bound_from_C1",
+    "BESPi8.Audit.spec_gate_cert_all_294_C2_valid",
+    "BESPi8.Audit.spec_gate_cert_all_5683_C1_valid",
+    "BESPi8.Audit.spec_gate_cert_all_C2_valid",
+    "BESPi8.Audit.spec_gate_cert_all_pair_multisets_valid",
+    "BESPi8.Audit.spec_gate_cert_d144_pair_multisets_valid",
+    "BESPi8.Audit.spec_gate_cert_weight_bounds_valid",
+    "BESPi8.Audit.spec_gate_global_preservation_r8",
+    "BESPi8.Audit.spec_gate_minkowski_sum_avoids_eight",
+    "BESPi8.Audit.spec_gate_one_weight_lp_dual_barrier",
+    "BESPi8.Audit.spec_gate_phase2_no_third_shared_vertex",
+    "BESPi8.Audit.spec_gate_two_phase_partition_exists",
+    "BESPi8.Audit.spec_gate_two_phase_weighting_inequality",
+    "BESPi8.Audit.verified_bundle",
+    "BESPi8.bes_pi8_asymptotic_upper_bound",
+    "BESPi8.bes_pi8_catalogue_coverage",
+    "BESPi8.bes_pi8_finite_upper_bound",
+    "BESPi8.bes_pi8_limit_of_lower_bound",
+    "BESPi8.bes_pi8_upper_bound_from_C1",
+    "BESPi8.c1_ext_all_compat",
+    "BESPi8.c1_internal_closed",
+    "BESPi8.c1_orb_closed",
+    "BESPi8.c2_covered",
+    "BESPi8.c2_sound",
+    "BESPi8.catalogue_example",
+    "BESPi8.catalogue_sound",
+    "BESPi8.cert_all_294_C2_valid",
+    "BESPi8.cert_all_5683_C1_valid",
+    "BESPi8.cert_all_C2_valid",
+    "BESPi8.cert_all_pair_multisets_valid",
+    "BESPi8.cert_d144_pair_multisets_valid",
+    "BESPi8.cert_weight_bounds_valid",
+    "BESPi8.computed_eq",
+    "BESPi8.free_sound",
+    "BESPi8.global_preservation_r8",
+    "BESPi8.minkowski_sum_avoids_eight",
+    "BESPi8.one_weight_lp_dual_barrier",
+    "BESPi8.orbTreeOf_valid",
+    "BESPi8.pair_computation",
+    "BESPi8.participants_checked",
+    "BESPi8.phase2_no_third_shared_vertex",
+    "BESPi8.phase_one_unique",
+    "BESPi8.tree_sound",
+    "BESPi8.two_graph_density_bound",
+    "BESPi8.two_phase_partition_exists",
+    "BESPi8.two_phase_weighting_inequality"
+  ],
+  "export": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 167004676,
+    "decl_counts": {
+      "axiom": 3,
+      "ctors": 588,
+      "def": 6904,
+      "opaque": 13,
+      "quot": 4,
+      "recs": 514,
+      "thm": 49039,
+      "types": 512
+    },
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean_githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "lean_version": "4.35.0",
+    "lines": 3089022,
+    "seconds": 214.96,
+    "sha256": "e2c70426dc52993ff8114f9f430c4ab20280190ffd759a80aba2f02e85d10735",
+    "targets": [
+      "BESPi8.Audit.spec_gate_bes_pi8_asymptotic_upper_bound",
+      "BESPi8.Audit.spec_gate_bes_pi8_catalogue_coverage",
+      "BESPi8.Audit.spec_gate_bes_pi8_finite_upper_bound",
+      "BESPi8.Audit.spec_gate_bes_pi8_limit_of_lower_bound",
+      "BESPi8.Audit.spec_gate_bes_pi8_upper_bound_from_C1",
+      "BESPi8.Audit.spec_gate_cert_all_294_C2_valid",
+      "BESPi8.Audit.spec_gate_cert_all_5683_C1_valid",
+      "BESPi8.Audit.spec_gate_cert_all_C2_valid",
+      "BESPi8.Audit.spec_gate_cert_all_pair_multisets_valid",
+      "BESPi8.Audit.spec_gate_cert_d144_pair_multisets_valid",
+      "BESPi8.Audit.spec_gate_cert_weight_bounds_valid",
+      "BESPi8.Audit.spec_gate_global_preservation_r8",
+      "BESPi8.Audit.spec_gate_minkowski_sum_avoids_eight",
+      "BESPi8.Audit.spec_gate_one_weight_lp_dual_barrier",
+      "BESPi8.Audit.spec_gate_phase2_no_third_shared_vertex",
+      "BESPi8.Audit.spec_gate_two_phase_partition_exists",
+      "BESPi8.Audit.spec_gate_two_phase_weighting_inequality",
+      "BESPi8.Audit.verified_bundle",
+      "BESPi8.bes_pi8_asymptotic_upper_bound",
+      "BESPi8.bes_pi8_catalogue_coverage",
+      "BESPi8.bes_pi8_finite_upper_bound",
+      "BESPi8.bes_pi8_limit_of_lower_bound",
+      "BESPi8.bes_pi8_upper_bound_from_C1",
+      "BESPi8.c1_ext_all_compat",
+      "BESPi8.c1_internal_closed",
+      "BESPi8.c1_orb_closed",
+      "BESPi8.c2_covered",
+      "BESPi8.c2_sound",
+      "BESPi8.catalogue_example",
+      "BESPi8.catalogue_sound",
+      "BESPi8.cert_all_294_C2_valid",
+      "BESPi8.cert_all_5683_C1_valid",
+      "BESPi8.cert_all_C2_valid",
+      "BESPi8.cert_all_pair_multisets_valid",
+      "BESPi8.cert_d144_pair_multisets_valid",
+      "BESPi8.cert_weight_bounds_valid",
+      "BESPi8.computed_eq",
+      "BESPi8.free_sound",
+      "BESPi8.global_preservation_r8",
+      "BESPi8.minkowski_sum_avoids_eight",
+      "BESPi8.one_weight_lp_dual_barrier",
+      "BESPi8.orbTreeOf_valid",
+      "BESPi8.pair_computation",
+      "BESPi8.participants_checked",
+      "BESPi8.phase2_no_third_shared_vertex",
+      "BESPi8.phase_one_unique",
+      "BESPi8.tree_sound",
+      "BESPi8.two_graph_density_bound",
+      "BESPi8.two_phase_partition_exists",
+      "BESPi8.two_phase_weighting_inequality"
+    ],
+    "total_exported_decls": 57577
+  },
+  "file_count": 118,
+  "forbidden_constructs": 0,
+  "gate_sources": 17,
+  "leanchecker-paranoid_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 14148.91
+  },
+  "leanchecker_from_export": {
+    "exit_code": 0,
+    "output": "Lean default kernel accepts the solution",
+    "seconds": 12885.05
+  },
+  "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "nanoda_bin": {
+    "declarations": 57577,
+    "errors": 0,
+    "exit_code": 0,
+    "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 57577 declarations with no errors",
+    "seconds": 3023.04,
+    "threads": 6
+  },
+  "per_file_lines": {
+    "BESPi8.lean": 5,
+    "BESPi8/Anchors.lean": 254,
+    "BESPi8/AsymptoticReduction.lean": 859,
+    "BESPi8/Audit.lean": 35834,
+    "BESPi8/BinTree.lean": 168,
+    "BESPi8/C1Shards/Shard01.lean": 1439,
+    "BESPi8/C1Shards/Shard02.lean": 1439,
+    "BESPi8/C1Shards/Shard03.lean": 1439,
+    "BESPi8/C1Shards/Shard04.lean": 1439,
+    "BESPi8/C1Shards/Shard05.lean": 1439,
+    "BESPi8/C1Shards/Shard06.lean": 1439,
+    "BESPi8/C1Shards/Shard07.lean": 1444,
+    "BESPi8/C1Shards/Shard08.lean": 1439,
+    "BESPi8/C1Shards/Shard09.lean": 1439,
+    "BESPi8/C1Shards/Shard10.lean": 1439,
+    "BESPi8/C1Shards/Shard11.lean": 1439,
+    "BESPi8/C1Shards/Shard12.lean": 1439,
+    "BESPi8/C1Shards/Shard13.lean": 1439,
+    "BESPi8/C1Shards/Shard14.lean": 1444,
+    "BESPi8/C1Shards/Shard15.lean": 1439,
+    "BESPi8/C1Shards/Shard16.lean": 1439,
+    "BESPi8/C1Shards/Shard17.lean": 1439,
+    "BESPi8/C1Shards/Shard18.lean": 1439,
+    "BESPi8/C1Shards/Shard19.lean": 1439,
+    "BESPi8/C1Shards/Shard20.lean": 1444,
+    "BESPi8/C1Tree.lean": 694,
+    "BESPi8/C1Verify.lean": 81,
+    "BESPi8/C2Verify.lean": 1858,
+    "BESPi8/CatalogueClosure.lean": 445,
+    "BESPi8/CertCore.lean": 172,
+    "BESPi8/DualBarrier.lean": 321,
+    "BESPi8/EdgeMaskCheck.lean": 619,
+    "BESPi8/ExtShards/ExtShard01.lean": 144,
+    "BESPi8/ExtShards/ExtShard02.lean": 144,
+    "BESPi8/ExtShards/ExtShard03.lean": 144,
+    "BESPi8/ExtShards/ExtShard04.lean": 144,
+    "BESPi8/ExtShards/ExtShard05.lean": 144,
+    "BESPi8/ExtShards/ExtShard06.lean": 140,
+    "BESPi8/ExtShards/ExtShard07.lean": 140,
+    "BESPi8/ExtShards/ExtShard08.lean": 140,
+    "BESPi8/ExtShards/ExtShard09.lean": 144,
+    "BESPi8/ExtShards/ExtShard10.lean": 144,
+    "BESPi8/ExtShards/ExtShard11.lean": 140,
+    "BESPi8/ExtShards/ExtShard12.lean": 144,
+    "BESPi8/ExtShards/ExtShard13.lean": 144,
+    "BESPi8/ExtShards/ExtShard14.lean": 144,
+    "BESPi8/ExtShards/ExtShard15.lean": 144,
+    "BESPi8/ExtShards/ExtShard16.lean": 140,
+    "BESPi8/ExtShards/ExtShard17.lean": 140,
+    "BESPi8/ExtShards/ExtShard18.lean": 144,
+    "BESPi8/ExtShards/ExtShard19.lean": 144,
+    "BESPi8/ExtShards/ExtShard20.lean": 144,
+    "BESPi8/ExtShards/ExtShard21.lean": 144,
+    "BESPi8/ExtShards/ExtShard22.lean": 144,
+    "BESPi8/ExtShards/ExtShard23.lean": 144,
+    "BESPi8/ExtShards/ExtShard24.lean": 140,
+    "BESPi8/ExtVerify.lean": 2302,
+    "BESPi8/ExternalClosure.lean": 132,
+    "BESPi8/ExternalCore.lean": 199,
+    "BESPi8/Gluing.lean": 186,
+    "BESPi8/HypergraphCore.lean": 328,
+    "BESPi8/IntShards/IntShard01.lean": 608,
+    "BESPi8/IntShards/IntShard02.lean": 608,
+    "BESPi8/IntShards/IntShard03.lean": 608,
+    "BESPi8/IntShards/IntShard04.lean": 608,
+    "BESPi8/IntShards/IntShard05.lean": 608,
+    "BESPi8/IntShards/IntShard06.lean": 608,
+    "BESPi8/IntShards/IntShard07.lean": 610,
+    "BESPi8/IntShards/IntShard08.lean": 608,
+    "BESPi8/IntShards/IntShard09.lean": 608,
+    "BESPi8/IntShards/IntShard10.lean": 608,
+    "BESPi8/IntShards/IntShard11.lean": 608,
+    "BESPi8/IntShards/IntShard12.lean": 608,
+    "BESPi8/IntShards/IntShard13.lean": 608,
+    "BESPi8/IntShards/IntShard14.lean": 610,
+    "BESPi8/IntShards/IntShard15.lean": 608,
+    "BESPi8/IntShards/IntShard16.lean": 608,
+    "BESPi8/IntShards/IntShard17.lean": 608,
+    "BESPi8/IntShards/IntShard18.lean": 608,
+    "BESPi8/IntShards/IntShard19.lean": 608,
+    "BESPi8/IntShards/IntShard20.lean": 610,
+    "BESPi8/IntVerify.lean": 37,
+    "BESPi8/InternalClosure.lean": 446,
+    "BESPi8/Main.lean": 244,
+    "BESPi8/OrbShards/OrbShard01.lean": 608,
+    "BESPi8/OrbShards/OrbShard02.lean": 608,
+    "BESPi8/OrbShards/OrbShard03.lean": 608,
+    "BESPi8/OrbShards/OrbShard04.lean": 608,
+    "BESPi8/OrbShards/OrbShard05.lean": 608,
+    "BESPi8/OrbShards/OrbShard06.lean": 608,
+    "BESPi8/OrbShards/OrbShard07.lean": 610,
+    "BESPi8/OrbShards/OrbShard08.lean": 608,
+    "BESPi8/OrbShards/OrbShard09.lean": 608,
+    "BESPi8/OrbShards/OrbShard10.lean": 608,
+    "BESPi8/OrbShards/OrbShard11.lean": 608,
+    "BESPi8/OrbShards/OrbShard12.lean": 608,
+    "BESPi8/OrbShards/OrbShard13.lean": 608,
+    "BESPi8/OrbShards/OrbShard14.lean": 610,
+    "BESPi8/OrbShards/OrbShard15.lean": 608,
+    "BESPi8/OrbShards/OrbShard16.lean": 608,
+    "BESPi8/OrbShards/OrbShard17.lean": 608,
+    "BESPi8/OrbShards/OrbShard18.lean": 608,
+    "BESPi8/OrbShards/OrbShard19.lean": 608,
+    "BESPi8/OrbShards/OrbShard20.lean": 610,
+    "BESPi8/OrbTrees/Orb95Top.lean": 22,
+    "BESPi8/OrbTrees/Orb95_0.lean": 396,
+    "BESPi8/OrbTrees/Orb95_1.lean": 396,
+    "BESPi8/OrbTrees/Orb95_2.lean": 396,
+    "BESPi8/OrbTrees/Orb95_3.lean": 396,
+    "BESPi8/OrbTrees/OrbMid.lean": 970,
+    "BESPi8/OrbTrees/OrbSmall.lean": 810,
+    "BESPi8/OrbVerify.lean": 37,
+    "BESPi8/OrbitReps.lean": 104,
+    "BESPi8/Relabel.lean": 136,
+    "BESPi8/RowCheck.lean": 401,
+    "BESPi8/SpecGates.lean": 106,
+    "BESPi8/StructuralLemmas.lean": 235,
+    "BESPi8/SubsetTable.lean": 460
+  },
+  "reachable": 118,
+  "source_sha256": {
+    "BESPi8.lean": "156e01134b6afbe24f33806b2da973f92ce15f7de832aa1ede7bfaf08582fb68",
+    "BESPi8/Anchors.lean": "8ecd5c076e4b833efa032f4aacd6be5fd22a5d4b289a60998cc897c5f118c652",
+    "BESPi8/AsymptoticReduction.lean": "89ed493c749c3ca350ff55897b418e0d32fc6746426a680051734cab01c57bb5",
+    "BESPi8/Audit.lean": "02c8eac26bd635f6d4b4979f43d0d1135b0a98d7acf25429df1c93875c5f8021",
+    "BESPi8/BinTree.lean": "5b2ac89bf0db992328e8022547457acf015487d00402f92e826dd8c5eec4ba33",
+    "BESPi8/C1Shards/Shard01.lean": "c4dfd9ffbd22da6598112a1abb7c849761335a539c9659381a833faf72ceff2f",
+    "BESPi8/C1Shards/Shard02.lean": "4ed6a399fef33ea58a3aa3416aca6a519e10672ee328a019c37446dd6a9307a2",
+    "BESPi8/C1Shards/Shard03.lean": "6e023b31e3908ce6ebc6e2eee9217754e30529f858c262a7835dbfe9f180f035",
+    "BESPi8/C1Shards/Shard04.lean": "abd2eb96560ebf16eea41f39ab72946c9e35045749b4d4f64d6a198ecb5079f4",
+    "BESPi8/C1Shards/Shard05.lean": "e25c4a0969cd244bcc981c1814ef63bbdd3efeb86453854bb8eca361fee5c2c0",
+    "BESPi8/C1Shards/Shard06.lean": "4d8712dc330b3605d84f7e4454127dd56502a0e5e1a554e3078fcaa87957b3e1",
+    "BESPi8/C1Shards/Shard07.lean": "5bd10a984504079e22cd06cbdb1f6fb3d3c0d89666208e70c7b1d8c6a70cd6fa",
+    "BESPi8/C1Shards/Shard08.lean": "c46c570fb5913f925cc3dc71f81c1e3962fe288a4325004dac61a15ad60f6121",
+    "BESPi8/C1Shards/Shard09.lean": "29140b6c38b011d12829771d78386480aae3e5ee4960f1de18afaed1a81fe7c6",
+    "BESPi8/C1Shards/Shard10.lean": "a1d90479f502ebc8598c993688271d9d77d496e445c7f97a0da7756d3236b515",
+    "BESPi8/C1Shards/Shard11.lean": "d8f7e69b0968555937e290c6a227681c3dec0dfef453d536efc15cb0b53173cf",
+    "BESPi8/C1Shards/Shard12.lean": "0383faaf260ea9b0447d4f0fc12d654916949e05194b2e3f571487df039bed9f",
+    "BESPi8/C1Shards/Shard13.lean": "c2ffb0fdd9829b812a579599ad7c3198d8df760e9b660b7c0841960f61417c28",
+    "BESPi8/C1Shards/Shard14.lean": "d5a9ff6d37aa38d8674fbcaeb429db767b2cb22438766c8ff2ca5939c671bb2f",
+    "BESPi8/C1Shards/Shard15.lean": "afdaac2f27e16072b8a9a21fd0fce19ea1e566d0f5307f09498874c6031e2788",
+    "BESPi8/C1Shards/Shard16.lean": "6a71e4b9f1dd9a4948be5fcf1678ae9e7a998c7952e4bd3f1001e460cbbcd30d",
+    "BESPi8/C1Shards/Shard17.lean": "251e3772d3e7fdcf07e4a2e084cebd805a0bf507deafa460634c9a846dad2336",
+    "BESPi8/C1Shards/Shard18.lean": "9d86e15eee0ce3387b23e75735fecb148859e4a607faa90e8725986833141814",
+    "BESPi8/C1Shards/Shard19.lean": "9d52f9f0163c0f204e006d1343a617e59a3689bc9572729c4dbc6faccf6b0673",
+    "BESPi8/C1Shards/Shard20.lean": "aa60766f0ae33b61bced663f9e26a30ea931bde03ad6824ff817b866f7c5abee",
+    "BESPi8/C1Tree.lean": "17e9fe039fc2450e7fd5d006750fab863f2d01c66da9e140674d8449018cf66c",
+    "BESPi8/C1Verify.lean": "45954cd3f7d89322e1c2162d11acd706dacd0070d8cb28ec15e60de8a7c43ce4",
+    "BESPi8/C2Verify.lean": "7e52e03a14bcfe9763fec29d3243c16d1e1a3229b0b549f8efb1ab8edab03ce8",
+    "BESPi8/CatalogueClosure.lean": "038f71c2ac5fe2a556490b7e3a631dc6b506b89c14c6810220faf45fc8113b10",
+    "BESPi8/CertCore.lean": "c2061aa094766d7f7efddf206cdfb5676f5b4820d389a7e094284ea0fd8a9ef5",
+    "BESPi8/DualBarrier.lean": "0fa62ea03dcaa98c7706dd8ef4727373dc1411326588ea20816fbeb45335a3cb",
+    "BESPi8/EdgeMaskCheck.lean": "4e4cc3f747b17b0145290984c9dbfe8c39f00b54ecfb6133bbb010eb4ca0c528",
+    "BESPi8/ExtShards/ExtShard01.lean": "cb0f571242eb4e1d661ad8c8b78429008151298ee9fe44f928261ada990c3ac1",
+    "BESPi8/ExtShards/ExtShard02.lean": "55a44920c57b936ef8b6c6e5db0e5111d2eb948e8846f0058ac8532a7610cb51",
+    "BESPi8/ExtShards/ExtShard03.lean": "6460ccc297e1bc42b482689ad73ee0b72330f0d1ba42116eabc9d50906267346",
+    "BESPi8/ExtShards/ExtShard04.lean": "b9145aef69f07a7d83fd1bda2033a35f7293df192b69e31de801bf0b14428495",
+    "BESPi8/ExtShards/ExtShard05.lean": "590db53c1eb31b6c317c123eb171df3539c297e72c1ebe94f1f1ec800a0e6b4f",
+    "BESPi8/ExtShards/ExtShard06.lean": "6b0a366bfb5f73f2eced9c7240b2d01625ad935bb92d62e999464c376d93923a",
+    "BESPi8/ExtShards/ExtShard07.lean": "14c052c9bb55cec0ca37d597fb62b4900a30d64445c29583f4e7b82d155d5406",
+    "BESPi8/ExtShards/ExtShard08.lean": "205bb89cc8be17f2af871a9006f690745f8d8810ebe785f365a6c889d92c197a",
+    "BESPi8/ExtShards/ExtShard09.lean": "50ee5f6e01e90ae66bd6b6c83d7f411ff6d3ff78e5e72c2be46b5477e39d53f9",
+    "BESPi8/ExtShards/ExtShard10.lean": "b5d77a06596b7d2e4a9c531c17e2fa8fe2a7d9a4430f2ae15ab5cd1a84ba5e7d",
+    "BESPi8/ExtShards/ExtShard11.lean": "2bb74ebfd16db62aeb92e41c5eeb8355b352bae2cd66e415036bfa8643482b01",
+    "BESPi8/ExtShards/ExtShard12.lean": "f27ba47b86aa608148c5cdce5cb3a9a0549735f7fa7837358356e999018130c4",
+    "BESPi8/ExtShards/ExtShard13.lean": "a87460640f6f00461a66cc9252c1e46ec805cd874b9e03445f4865e3e5ab14ef",
+    "BESPi8/ExtShards/ExtShard14.lean": "6f89c9a59a4a1c6246607bb3a38d6ae6a197d1cc238915ccb385e32046b3c62a",
+    "BESPi8/ExtShards/ExtShard15.lean": "4e08e7f799cdcf44123dcfe8458701d3febd51cd67ab51d7974e8c3fcd53217c",
+    "BESPi8/ExtShards/ExtShard16.lean": "f627c7824e25d5feb9edf81d46efd77fb90fb4b8da3c1d094b4fab439d9f4420",
+    "BESPi8/ExtShards/ExtShard17.lean": "83b91afd5ca1fdbb6d436862e8303834976a0628958a68c8e9c49d0799041d5b",
+    "BESPi8/ExtShards/ExtShard18.lean": "e8f81c61c88ededa076d358cd8c65f2569ec1dbe481a23ece67751c7826a9920",
+    "BESPi8/ExtShards/ExtShard19.lean": "63daf88dd94988c71b165defde025cf7064adf3afccf4910d11ec508914bd9ff",
+    "BESPi8/ExtShards/ExtShard20.lean": "482f2e2a746fffaf1a8c5f1f425a7f49bbca02e3df7bdf3a8d5661c869be2c06",
+    "BESPi8/ExtShards/ExtShard21.lean": "bb5647cc90ed4e077c234ad0ea2b00892b8784b46076331ebae6dd213aaf6f7e",
+    "BESPi8/ExtShards/ExtShard22.lean": "12a9f324864f47d65cd3510f7d9c62a646754f3ada54c645a650c8c329bf8e67",
+    "BESPi8/ExtShards/ExtShard23.lean": "8078adda4d37412375e794d276b4dc34492277e7fa53689ca4308b26542d8f29",
+    "BESPi8/ExtShards/ExtShard24.lean": "4e9817e4adabf438299d22a081a226a0588fd942cbe6faaf1793e3344607fe0d",
+    "BESPi8/ExtVerify.lean": "ecfc056af4f1c6632c23ff54a180449477c4afd7d075de0e29ff2c7275eab9e3",
+    "BESPi8/ExternalClosure.lean": "3aebe2136b1243957041f7f7efa8c2669632bc7a40e309c754db42c2c6a7f7e2",
+    "BESPi8/ExternalCore.lean": "3182a0e4758659bd6e62116b8316aae7a844b20f198e0b51aa6cca4b603a1b14",
+    "BESPi8/Gluing.lean": "fc32b0509fd3e3021466118746911f29c6dd5d2b577b0f6f0bc5ea0ff4458e75",
+    "BESPi8/HypergraphCore.lean": "d4813ea46cc6864bb7b76d1c0a81c68c422697167193ce103b57f2eefa2b20a7",
+    "BESPi8/IntShards/IntShard01.lean": "4e7dfb76b3ae580ba63083fff9f3c50043c8e87d2821122d6454485c5c6b0c21",
+    "BESPi8/IntShards/IntShard02.lean": "b36616bed233f0550fbb5f3b33b896f04e6a581c249edd2e4c510a0cc4cbebd1",
+    "BESPi8/IntShards/IntShard03.lean": "8b31f14db1e8cd513e7c9d18f4ef25f0de2e0204ce4fe719763daab0f4acedb4",
+    "BESPi8/IntShards/IntShard04.lean": "423b3f9d8ba6aea6fdf29cb497a89f2096a502ad8ff0aae6ebf22da35f8bfb65",
+    "BESPi8/IntShards/IntShard05.lean": "0b876df0dcd1c194456cafdc0ff34d84ae66b8b1728c68691e4896b6aa2b0895",
+    "BESPi8/IntShards/IntShard06.lean": "5e1cd79ed9a13148dde539248435227cbb774e19efe295222d16bedc6772dbff",
+    "BESPi8/IntShards/IntShard07.lean": "37f42493d0db9accd9c2f6b79eace73b188399fc6075aa9c75d9e774ec4931c9",
+    "BESPi8/IntShards/IntShard08.lean": "80c965124eede1a30a30db09854098ea6781e9e05fd74cd574fcebb071ebf5d7",
+    "BESPi8/IntShards/IntShard09.lean": "f5f89bbc183c053640c896079f3e5296eefc86edeb0e7c747d5643df7b169cac",
+    "BESPi8/IntShards/IntShard10.lean": "a8cf50ce507a41d83548438cbd6078effd45a3d8721b691cea6eec224b8a5717",
+    "BESPi8/IntShards/IntShard11.lean": "fe258a3378e8da03ab7a046de3e66e949b001c582809886bf5ae77ae9a15c773",
+    "BESPi8/IntShards/IntShard12.lean": "5465a1c0a87f1bdfedce06201a3ea4d7cabb1480f7b542c304e88548e6c1b8be",
+    "BESPi8/IntShards/IntShard13.lean": "9667e17ba3d193a72071568b6fe4fa51dabebb9c04f19c9312ad90d45a4ce670",
+    "BESPi8/IntShards/IntShard14.lean": "361f6c4d71893c48c1896f6804706f5ff9beea94793bb968d098dd494db9e3e8",
+    "BESPi8/IntShards/IntShard15.lean": "d6f5c53504c555e4d4376ae7ad8ca6db0655d4c3faded3a3a5533e1e1a14506f",
+    "BESPi8/IntShards/IntShard16.lean": "b4273596e120b8f92877962999d8b274e83108a56fe325c4d98312eedbcecdac",
+    "BESPi8/IntShards/IntShard17.lean": "30770077030d17da19d13cfc5bbaa583ecef9767623c0114e0f5124beae4c465",
+    "BESPi8/IntShards/IntShard18.lean": "5e51efda3dca563e5d914175b6d6b1ebf474bee230377a77b8666f80e750d87e",
+    "BESPi8/IntShards/IntShard19.lean": "e6e3181b853c06b2e78bb001be9cc6fdbdf8b4d205cfdff91fe9757fbfcb8b1b",
+    "BESPi8/IntShards/IntShard20.lean": "b17e5d60ec0412572cc23b0cb9f3a2c773777beba170bfe22c0b53c3b5ead480",
+    "BESPi8/IntVerify.lean": "bcfa0c7418f3d051e45410723d82bd8c1d02f209bb9565116d4fc3ccf40b9fb5",
+    "BESPi8/InternalClosure.lean": "dcde27672ffa68bb89b5d05de03d136c67a53d4736725299b9059b644deff512",
+    "BESPi8/Main.lean": "47d5a8e68186183beab789cc973c7251a5e16c1ca8f062e5d29f8e1c713b9c9f",
+    "BESPi8/OrbShards/OrbShard01.lean": "da94beb48fac2bae8012a9198ac2be090b24055b3fd3d50cd65911b3cd7883fc",
+    "BESPi8/OrbShards/OrbShard02.lean": "cf2992c7ece63dea7c11a31c4c8bbf3ba8811052d65e1960a0e61b3267cbf964",
+    "BESPi8/OrbShards/OrbShard03.lean": "4b7fb895325e423714c03a669b8d8f1c55a3d5d6f102d03fe885c84cbbb56558",
+    "BESPi8/OrbShards/OrbShard04.lean": "b77378f9c593e9e48203a609e72039ee973a6f678f55259c2ba8042ff3cd5e33",
+    "BESPi8/OrbShards/OrbShard05.lean": "dfbceb3c31195e2e73effa1d6f61fd9c8d3ec67eaf6441ede714451d4b5db919",
+    "BESPi8/OrbShards/OrbShard06.lean": "5ceafc2781a4038e5d7325d662513bc77216a9f1dcc5866c98822a31697bfdf2",
+    "BESPi8/OrbShards/OrbShard07.lean": "0d35064a03c2f58337a1ace6dce234447201fbf203e2c1ff7a553c79f8cd4ab6",
+    "BESPi8/OrbShards/OrbShard08.lean": "3cdab3109ba70f7da8237bf15904dad74d8460f1b8fdf9bd2abb3e65626a93d0",
+    "BESPi8/OrbShards/OrbShard09.lean": "875177c38586f610bdec5da52e3697736f86d4ec395976f498d8d40b1b7a0614",
+    "BESPi8/OrbShards/OrbShard10.lean": "b52f29d8240d0c1617c0e5ebfe47244ccfe957f1f71a6eb8a28d19ca5d65ce31",
+    "BESPi8/OrbShards/OrbShard11.lean": "1505024abf5760a774ecf6960622c14a9b44ff87a3aa908ef4c6c732b982f9ba",
+    "BESPi8/OrbShards/OrbShard12.lean": "71d991881911acb06740059f77707c5de464c39195d981f6ad8b05dc7691c748",
+    "BESPi8/OrbShards/OrbShard13.lean": "f8aad1e405a8ea05b2ebe3301bb8e461fbbdfc1c289e68d05e528edf507dea64",
+    "BESPi8/OrbShards/OrbShard14.lean": "0d6151cb023e8e87ef0eb454cb6cd75378cf28f30637e4bde5f05e59a3a1263c",
+    "BESPi8/OrbShards/OrbShard15.lean": "ce8ff819a8c6ba8ed9c0510e45fcd824d626b93a1ffacdae8455182c4e079df4",
+    "BESPi8/OrbShards/OrbShard16.lean": "d787943e7d5421925ba5be8a26e5db8d4b0c551701265146a994a258556bdfa3",
+    "BESPi8/OrbShards/OrbShard17.lean": "b09b97292094416699aee459481e0fa34b0711ddcfd63d8305f3c33a9f11e9dd",
+    "BESPi8/OrbShards/OrbShard18.lean": "ebb9de82a3613587c66ca68da1b21a04a54e25858aa3d7bc07456ccf0f5a6490",
+    "BESPi8/OrbShards/OrbShard19.lean": "08ec81399e116599c91bc52f1e1dd8b5d6ce572380716e717033a552f638a045",
+    "BESPi8/OrbShards/OrbShard20.lean": "9159ca7736276a14867be46508c9ed949ae631bf7617efa4bc3ef68fcef872b0",
+    "BESPi8/OrbTrees/Orb95Top.lean": "68f75c58787dc5ec48593ecd0417c5b8d818b83c8a9301e89a2700142b609f50",
+    "BESPi8/OrbTrees/Orb95_0.lean": "ae603227cd033e408216b185ea6bcbc3c59346f334e431f2e55759a2a49558eb",
+    "BESPi8/OrbTrees/Orb95_1.lean": "6460f582d67c99e69a92d0bc1e01ab34e8cde733ca9a26da6cbb73c4efd71505",
+    "BESPi8/OrbTrees/Orb95_2.lean": "136c45ccb64969762aef60e170ca86b961c1cc0b53a931c026540b9124a25b6b",
+    "BESPi8/OrbTrees/Orb95_3.lean": "21bc41328ed5cc07ef8d11dd5e012d5452ad967a27f316edddcb0a4c3efccea0",
+    "BESPi8/OrbTrees/OrbMid.lean": "933cf39cbb39a2995cc5adc7da48259e1968bbabb7350190ddde4b5fce511464",
+    "BESPi8/OrbTrees/OrbSmall.lean": "b7c30a49afc20777a646885cc0a56c118708455c0ddff3b71270216fddd4bc92",
+    "BESPi8/OrbVerify.lean": "fbbb0458d114a1e7336ac68caf73a58249538d215bc9253c61eaf11980403210",
+    "BESPi8/OrbitReps.lean": "7d3fa7a285ba7df3993b3e2dcaf22a5ec2d11cb63bf1cb5134b3a804309bb680",
+    "BESPi8/Relabel.lean": "7eb9b8adfa740f0d4be79c5b2760d6918216d56b6f32b9abd53f7a06c26af3b1",
+    "BESPi8/RowCheck.lean": "5d1945dd2e2b6258a2010de03035e6c1c4c03e1e5a35e7e2ea964923a02b7b50",
+    "BESPi8/SpecGates.lean": "eb906d1c81053e0335727b0c3c10c280be2a29336bce05712aba1c6c9ac0e76e",
+    "BESPi8/StructuralLemmas.lean": "d0cf962e621c4e88a42bb384faaf1ef798335a4037a22e8cf543ec144bac2b37",
+    "BESPi8/SubsetTable.lean": "f2b1909e75151c584013bb959dd306b316699a7cba9efca74e00af0e26f5e4b5"
+  },
+  "static_targets": 50,
+  "total_lines": 106604
+}

@@ -2,6 +2,8 @@ module
 
 public import BESPi8.C1Verify
 public import BESPi8.C2Verify
+public import BESPi8.AsymptoticReduction
+public import BESPi8.DualBarrier
 
 @[expose] public section
 
@@ -76,5 +78,29 @@ def two_phase_weighting_inequality : Prop :=
 def bes_pi8_upper_bound_from_C1 : Prop :=
   ∀ (n : ℕ) (E : Graph (Fin n)), Uniform E → IsG8Free E → CatalogueHyp C1 E →
     8 * E.card ≤ 3 * n.choose 2 ∧ (1 ≤ n → 16 * E.card < 3 * n ^ 2)
+
+def bes_pi8_catalogue_coverage : Prop :=
+  ∀ (V : Type) [DecidableEq V] (G : Graph V), Uniform G → IsG8Free G → CatalogueHyp C1 G
+
+def bes_pi8_finite_upper_bound : Prop :=
+  ∀ (n : ℕ) (E : Graph (Fin n)), Uniform E → IsG8Free E →
+    8 * E.card ≤ 3 * n.choose 2 ∧ (1 ≤ n → 16 * E.card < 3 * n ^ 2)
+
+def bes_pi8_asymptotic_upper_bound : Prop :=
+  (∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n ≥ N₀, ∀ E : Graph (Fin n),
+    Uniform E → IsTenEightFree E → (E.card : ℝ) / (n : ℝ) ^ 2 ≤ 3 / 16 + ε) ∧
+  (∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n ≥ N₀, (f3_10_8 n : ℝ) / (n : ℝ) ^ 2 ≤ 3 / 16 + ε) ∧
+  Filter.limsup (fun n : ℕ => (f3_10_8 n : ℝ) / (n : ℝ) ^ 2) Filter.atTop ≤ 3 / 16
+
+def bes_pi8_limit_of_lower_bound : Prop :=
+  (∀ ε : ℝ, 0 < ε → ∃ N₀ : ℕ, ∀ n ≥ N₀, 3 / 16 - ε ≤ (f3_10_8 n : ℝ) / (n : ℝ) ^ 2) →
+    Filter.Tendsto (fun n : ℕ => (f3_10_8 n : ℝ) / (n : ℝ) ^ 2) Filter.atTop (nhds (3 / 16))
+
+def one_weight_lp_dual_barrier : Prop :=
+  ∀ (w : ℕ → ℝ) (t : ℝ),
+    (∀ s < 128, 0 ≤ w s) →
+    (∀ c ∈ C1, LocalBound w t (graphOf c)) →
+    R8PairBound w 1 →
+    5053 * t ≤ 13272
 
 end BESPi8.SpecGate

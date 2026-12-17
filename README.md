@@ -1,4 +1,4 @@
-[![Lean 4 Quadruple-Kernel](https://img.shields.io/badge/Lean%204.35.0-Quadruple--Kernel%20%2B%20nanoda__bin%20(24%2C190%20decls%2C%200%20err)-brightgreen)](#lean-4-formalization-exact-scope-and-audit)
+[![Lean 4 Quadruple-Kernel](https://img.shields.io/badge/Lean%204.35.0-Quadruple--Kernel%20%2B%20nanoda__bin%20(57%2C577%20decls%2C%200%20err)-brightgreen)](#3-lean-4-formalization-exact-scope-and-audit)
 [![Zenodo Concept DOI](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25168928-blue)](https://doi.org/10.5281/zenodo.25168928)
 
 # The $(10,8)$-problem of Brown, Erdős and Sós
@@ -37,7 +37,7 @@ To bypass the cluster-explosion barrier encountered by recursive monotone mergin
   - `audit_closure.c` — Independent, zero-automorphism-pruning C closure-and-generation auditor verifying pairwise non-isomorphism of all $5{,}683$ rows, all $57{,}701$ compatible unordered root pairs ($115{,}402$ oriented external gluings $\to 5{,}561$ types), all $142{,}239$ empty-positive-claim roots ($2{,}058$ valid internal identifications $\to 505$ types, $384$ common; $1 + 5{,}561 + 505 - 384 = 5{,}683$, $0$ unreached rows).
   - `audit_all_5683.c` — Independent C brute-force auditor verifying $\mathcal{G}_8^{(3)}$-freeness, exact claim histograms, and the $W_1$ inequality on all $5{,}683$ Phase-1 clusters.
   - `bes8_gen.c` — Hardened independent C enumerator reproducing all $5{,}683$ Phase-1 clusters byte-for-byte from scratch in ~50 s (enforcing all parameter/capacity bounds and refusing to write a partial catalogue on truncation).
-- `lean/` — Complete `BESPi8` Lean 4.35.0 formalization (`34` `.lean` files, `57,522` lines), generator/crosscheck scripts, and quadruple-kernel audit logs (`lean_audit_report.json`, `axioms_report.txt`, `leanchecker_report.txt`, `leanchecker_paranoid_report.txt`, `nanoda_report.txt`). The compressed proof-term export (`bes_pi8_export.ndjson.gz`) is attached directly to the GitHub Release.
+- `lean/` — Complete end-to-end `BESPi8` Lean 4.35.0 formalization (`118` `.lean` files, `106,604` lines, `17/17` native Mathlib `rfl` Spec-Gates), generator/crosscheck scripts, and quadruple-kernel audit logs (`lean_audit_report.json`, `axioms_report.txt`, `leanchecker_report.txt`, `leanchecker_paranoid_report.txt`, `nanoda_report.txt`). The compressed proof-term export (`bes_pi8_full_e2e_export.ndjson.gz`) is attached directly to the GitHub Release.
 
 ## Reproducing the Verification
 
@@ -61,14 +61,19 @@ diff -u /tmp/c1_repro.txt verify/clusters_C1_5683.txt
 
 ### 3. Lean 4 Formalization (Exact Scope and Audit)
 
-The Lean 4 package in `lean/` (`BESPi8`, Lean `v4.35.0`, Mathlib `56a00585`) has passed quadruple-kernel verification (`0` warnings with warnings fatal, `0` `sorry`, `0` custom axioms, `0` `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
+The Lean 4 package in `lean/` (`BESPi8`, Lean `v4.35.0`, Mathlib `56a00585`) has passed full end-to-end quadruple-kernel verification (`0` warnings with warnings fatal, `0` `sorry`, `0` custom axioms, `0` `native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only):
 
-- `lake build` (warnings fatal): **PASS** (`34` files, `57,522` lines, `0` warnings)
-- `leanchecker --from-export`: **PASS** (`24,190` exported declarations, `0` errors)
-- `leanchecker-paranoid --from-export`: **PASS** (`24,190` exported declarations, `0` errors)
-- Rust `nanoda_bin`: **PASS** (`24,190` declarations, `0` errors)
+- `lake --wfail build BESPi8`: **PASS** (`118` files, `106,604` lines, `0` warnings)
+- `leanchecker --from-export`: **PASS** (`57,577` exported declarations, `0` errors)
+- `leanchecker-paranoid --from-export`: **PASS** (`57,577` exported declarations, `0` errors)
+- Rust `nanoda_bin`: **PASS** (`57,577` declarations, `0` errors; raw NDJSON SHA-256 `e2c70426dc52993ff8114f9f430c4ab20280190ffd759a80aba2f02e85d10735`)
 
-**Exact Formalized Scope:** `BESPi8.bes_pi8_upper_bound_from_C1` formally proves that every $n$-vertex $3$-uniform $\mathcal{G}_8^{(3)}$-free hypergraph $E$ satisfying the explicit $5{,}683$-row catalogue hypothesis (`CatalogueHyp C1 E`) satisfies $8|E| \le 3\binom{n}{2}$ (and $16|E| < 3n^2$ for $n \ge 1$), together with all structural lemmas, all $5{,}683$ Phase-1 row certificates, all $62$ tight participating clusters, all $294$ Phase-2 gluing representatives and $1{,}614$ oriented links (with internal-identification impossibility), and all $176$ valid nonzero-weight pair multisets. The general completeness implication from $\mathcal{G}_8^{(3)}$-freeness to membership in the $5{,}683$-element catalogue (proved in the manuscript, checked independently by `verify/audit_closure.c` and `verify/bes8_gen.c`, and matching `arXiv:2610.03323`), the Delcourt–Postle asymptotic reduction, and the Pikhurko–Sun lower bound $\pi(8) \ge 3/16$ remain external to Lean.
+**Exact Formalized Scope (`17/17` Native Mathlib `rfl` Spec-Gates):**
+- **`BESPi8.bes_pi8_catalogue_coverage`** (Proposition 3.2): unconditionally proves `CatalogueHyp C1 E` for every finite $\mathcal{G}_8^{(3)}$-free $3$-uniform hypergraph (eliminating the external catalogue-coverage assumption completely).
+- **`BESPi8.bes_pi8_finite_upper_bound`** (Theorem 1.2): unconditionally proves $8|E| \le 3\binom{n}{2}$ (and $16|E| < 3n^2$ for $n \ge 1$) for every $n$-vertex $\mathcal{G}_8^{(3)}$-free $3$-uniform hypergraph, with zero external catalogue or certificate hypotheses.
+- **`BESPi8.bes_pi8_asymptotic_upper_bound`**: unconditionally proves $\limsup_{n\to\infty} f^{(3)}(n; 10, 8)/n^2 \le 3/16$ for unrestricted ordinary $(10,8)$-free $3$-uniform hypergraphs from scratch (formalizing the degree-cleaning / greedy elimination reduction internally).
+- **`BESPi8.bes_pi8_limit_of_lower_bound`** (Theorem 1.1): deduces $\lim_{n\to\infty} f^{(3)}(n; 10, 8)/n^2 = 3/16$ conditional solely on the explicit Pikhurko–Sun asymptotic lower bound $\liminf \ge 3/16$.
+- **`BESPi8.one_weight_lp_dual_barrier`**: proves $5{,}053 t \le 13{,}272$ for any feasible one-weight function on $\mathcal{C}_1$, alongside all structural lemmas, all $5{,}683$ $\mathcal{C}_1$ certificates, all $294$ $\mathcal{C}_2$ gluing certificates, and all $176$ positive pair multisets.
 
 To run the static source and certificate audit locally (standard library only):
 

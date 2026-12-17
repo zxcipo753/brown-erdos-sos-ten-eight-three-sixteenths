@@ -34,7 +34,7 @@ KERNEL_REPORTS = {
 }
 TOOLS = ("lean", "leanexport", "leanchecker", "leanchecker-paranoid", "nanoda_bin")
 
-HEADLINES = 12
+HEADLINES = 17
 MAIN_TARGETS = [
     "BESPi8.minkowski_sum_avoids_eight",
     "BESPi8.two_phase_partition_exists",
@@ -48,6 +48,11 @@ MAIN_TARGETS = [
     "BESPi8.cert_all_C2_valid",
     "BESPi8.two_phase_weighting_inequality",
     "BESPi8.bes_pi8_upper_bound_from_C1",
+    "BESPi8.bes_pi8_catalogue_coverage",
+    "BESPi8.bes_pi8_finite_upper_bound",
+    "BESPi8.bes_pi8_asymptotic_upper_bound",
+    "BESPi8.bes_pi8_limit_of_lower_bound",
+    "BESPi8.one_weight_lp_dual_barrier",
     "BESPi8.Audit.spec_gate_minkowski_sum_avoids_eight",
     "BESPi8.Audit.spec_gate_two_phase_partition_exists",
     "BESPi8.Audit.spec_gate_global_preservation_r8",
@@ -60,6 +65,11 @@ MAIN_TARGETS = [
     "BESPi8.Audit.spec_gate_cert_all_C2_valid",
     "BESPi8.Audit.spec_gate_two_phase_weighting_inequality",
     "BESPi8.Audit.spec_gate_bes_pi8_upper_bound_from_C1",
+    "BESPi8.Audit.spec_gate_bes_pi8_catalogue_coverage",
+    "BESPi8.Audit.spec_gate_bes_pi8_finite_upper_bound",
+    "BESPi8.Audit.spec_gate_bes_pi8_asymptotic_upper_bound",
+    "BESPi8.Audit.spec_gate_bes_pi8_limit_of_lower_bound",
+    "BESPi8.Audit.spec_gate_one_weight_lp_dual_barrier",
     "BESPi8.Audit.verified_bundle",
     "BESPi8.catalogue_example",
     "BESPi8.phase_one_unique",
@@ -71,6 +81,11 @@ MAIN_TARGETS = [
     "BESPi8.computed_eq",
     "BESPi8.free_sound",
     "BESPi8.tree_sound",
+    "BESPi8.c1_internal_closed",
+    "BESPi8.c1_orb_closed",
+    "BESPi8.c1_ext_all_compat",
+    "BESPi8.orbTreeOf_valid",
+    "BESPi8.two_graph_density_bound",
 ]
 
 
@@ -125,7 +140,7 @@ def source_audit():
     )
     audit_text = (ROOT / PACKAGE / "Audit.lean").read_text(encoding="utf-8")
     explicit = PRINT.findall(audit_text)
-    require(len(MAIN_TARGETS) == 35 and Counter(explicit) == Counter(MAIN_TARGETS),
+    require(len(MAIN_TARGETS) == 50 and Counter(explicit) == Counter(MAIN_TARGETS),
             f"Audit targets differ: {set(explicit) ^ set(MAIN_TARGETS)}")
     rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
     config = (ROOT / "lakefile.toml").read_text(encoding="utf-8")
@@ -134,7 +149,7 @@ def source_audit():
                  '[[lean_lib]]', 'defaultTargets = ["BESPi8"]'):
         require(flag in config.splitlines(), "Missing config setting " + flag)
     manifest = ROOT / "lake-manifest.json"
-    require(sha256(manifest) == "1b22212236a2d75472fb85958a6b9ac618033acbafe27ddb05cb3507764db95e", "Reference manifest differs")
+    require(sha256(manifest) == "2d3ee2fccfad378b3904e24a8e0a9fd10880c779da47ced7d5a50b379aacaf31", "Reference manifest differs")
     package = ROOT / PACKAGE
     for path in files:
         body = path.read_text(encoding="utf-8")
@@ -163,7 +178,7 @@ def source_audit():
         require(f"def {name} : Prop :=" in specs, f"Missing specification of {name}")
         require(f"theorem {name} : SpecGate.{name} :=" in main, f"Missing headline {name}")
         require(f"theorem spec_gate_{name} :" in audit_text, f"Missing specification gate for {name}")
-    require(audit_text.count(") := rfl") == HEADLINES, "Expected 12 definitional gates")
+    require(audit_text.count(") := rfl") == HEADLINES, f"Expected {HEADLINES} definitional gates")
     for name in modules:
         code = modules[name].read_text()
         require(not re.search(r"^(?!public import)(?:(?:private|meta|public)\s+)*import\s", code, re.M),

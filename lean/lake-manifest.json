@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "bes_pi8",
+ "name": "lieb_transitive",
  "lakeDir": ".lake",
  "fixedToolchain": false
 }

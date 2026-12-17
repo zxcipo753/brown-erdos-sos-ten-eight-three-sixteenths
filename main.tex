@@ -33,7 +33,7 @@
 
 \title{The \texorpdfstring{$(10,8)$}{(10,8)}-problem of Brown, Erd\H{o}s and S\'os}
 \author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{December 14, 2026}
+\date{December 17, 2026}
 
 \begin{document}
 \maketitle
@@ -982,61 +982,81 @@ the two weights in Table~\ref{tab:weights}.
 
 \subsection{The formal statement and its hypotheses}
 
-The theorem \texttt{BESPi8.bes\_pi8\_upper\_bound\_from\_C1} in
-\texttt{lean/} applies to every \(n\) and every \(\G\)-free
-\(3\)-uniform edge set \(E\) on \(n\) vertices satisfying
-\texttt{CatalogueHyp C1 E}. This explicit hypothesis requires a
-terminal first partition in which each part admits a relabelling,
-injective on its support, taking its edges onto one of the \(5{,}683\)
-decoded rows of \texttt{C1}. The conclusions are
+The Lean~4 formalization in \texttt{lean/} establishes the finite upper
+bound of Theorem~\ref{thm:finite} unconditionally without any external
+catalogue-membership or computational-certificate assumption, proves the
+asymptotic upper bound \(\limsup_{n\to\infty}f^{(3)}(n;10,8)/n^2\le 3/16\)
+for the ordinary \((10,8)\)-problem from scratch, and isolates the
+classical Pikhurko--Sun lower bound as the sole external hypothesis for
+the exact limit of Theorem~\ref{thm:main}. Specifically, the package proves five
+headline theorems tied by definitional equality (\texttt{rfl}) to native
+Mathlib statements:
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \texttt{BESPi8.bes\_pi8\_catalogue\_coverage}
+(Proposition~\ref{prop:coverage}): for every \(n\) and every
+\(\G\)-free \(3\)-uniform edge set \(E\) on \(\mathrm{Fin}\,n\), every
+generated first-phase part occurs in the \(5{,}683\)-row catalogue
+\texttt{C1}, discharging \texttt{CatalogueHyp C1 E} inside Lean via a
+balanced depth-\(14\) lookup tree together with verified internal closure
+(\(758{,}227\) internal pairs, \(140{,}181\) eight-edge witnesses,
+\(2{,}058\) valid internal gluings), orbit coverage (\(16{,}506\) orbit
+representatives across \(40\) compatible masks), and external gluing
+closure (\(30{,}621\) unordered orbit pairs, \(61{,}242\) oriented
+gluings across \(113\) compatible mask pairs).
+\item \texttt{BESPi8.bes\_pi8\_finite\_upper\_bound}
+(Theorem~\ref{thm:finite}): for every \(n\) and every \(\G\)-free
+\(3\)-uniform edge set \(E\) on \(\mathrm{Fin}\,n\), with no external
+catalogue hypothesis,
 \[
          8|E|\le3\binom n2,\qquad
          n\ge1\ \Longrightarrow\ 16|E|<3n^2 .
 \]
-
-Lean proves the addition lemma, existence of both partitions,
-uniqueness of the first, preservation of small claims, the intersection
-assertion for tight parts of the permitted sizes and the two-phase
-weighting inequality. Uniqueness identifies the partition in the
-hypothesis with that used for the matching. The finite checks have
-three parts.
-
-\begin{enumerate}[label=\textup{(\roman*)}]
-\item For all \(5{,}683\) rows, a bit table has one position for each
-edge subset. Adjoining an edge doubles the width, with the two halves
-recording its absence and presence. Tests on edge and vertex counts
-implement~\eqref{eq:scan} in parallel across the positions. The total
-width summed over the rows is
-\(\sum_{F\in\C_1}2^{e(F)}=1{,}210{,}966{,}398\).
-The proofs establish freeness, the first local bound and coverage of
-all active roots by the \(62\) tight participating rows.
-\item The \(294\) second-catalogue rows are checked for freeness, the
-second local bound and the impossibility of an edge-count-preserving
-free internal identification. Explicit vertex maps for all \(1{,}614\)
-oriented gluings prove coverage. The formal argument needs only
-coverage and distinct row codes. The count up to isomorphism comes
-from the separate canonical labelling calculation.
-\item The pair proof verifies the bounds on both arrays, all \(176\)
-positive multisets and the absence of admissible extensions at depth
-three. An induction on the search, together with removal of zero
-weights, gives the inequality for arbitrary finite index sets.
+As in Theorem~\ref{thm:finite}, this finite bound applies to the
+stronger forbidden family \(\G\) rather than ordinary
+\((10,8)\)-freeness alone.
+\item \texttt{BESPi8.bes\_pi8\_asymptotic\_upper\_bound}: for the
+unrestricted ordinary \((10,8)\)-problem (forbidding only eight triples
+on at most ten vertices), formalizing the degree-cleaning and greedy
+elimination reduction of~\cite{DP,Sh} gives the eventual
+\(\varepsilon\)-upper bound on arbitrary \((10,8)\)-free \(3\)-graphs,
+the corresponding bound on the extremal function \(f^{(3)}(n;10,8)\),
+and \(\limsup_{n\to\infty}f^{(3)}(n;10,8)/n^2\le 3/16\).
+\item \texttt{\small BESPi8.bes\_pi8\_limit\_of\_lower\_bound}
+(Theorem~\ref{thm:main}): deduces
+\(\lim_{n\to\infty}f^{(3)}(n;10,8)/n^2=3/16\) from item~(iii)
+under the explicit asymptotic lower bound
+\(\liminf_{n\to\infty} f^{(3)}(n;10,8)/n^2\ge 3/16\) of Pikhurko and
+Sun~\cite[Theorem~1.2]{PS}, which is the sole external mathematical
+input not formalized here.
+\item \texttt{BESPi8.one\_weight\_lp\_dual\_barrier}: verifies the
+four-cluster, eight-pair dual certificate proving \(5{,}053t\le
+13{,}272\) for any feasible one-weight function on \(\C_1\).
 \end{enumerate}
 
-Three steps lie outside Lean. First, Proposition~\ref{prop:coverage}
-and the closure and generation audit establish \texttt{CatalogueHyp C1 E}
-for every \(\G\)-free \(3\)-graph. Second, Delcourt and
-Postle~\cite[Theorems~1.2 and~2.1]{DP} give the asymptotic
-reduction~\eqref{eq:reduction}. Third, Pikhurko and
-Sun~\cite[Theorem~1.2]{PS} give the lower bound \(\pi(8)\ge3/16\).
+The underlying two-phase framework and finite certificate checks remain
+fully verified inside Lean: the addition lemma, existence and uniqueness
+of the first partition, preservation of small claims, absence of a third
+shared vertex for tight parts of the permitted sizes, the two-phase
+weighting inequality, all \(5{,}683\) rows of \(\C_1\) (total bit-table
+width \(\sum_{F\in\C_1}2^{e(F)}=1{,}210{,}966{,}398\), freeness, first
+local bound, and active-root coverage by the \(62\) tight participating
+rows), all \(294\) rows of \(\C_2\) (freeness, second local bound,
+impossibility of an edge-count-preserving free internal identification,
+and explicit vertex maps for all \(1{,}614\) oriented gluings), and all
+\(176\) positive pair multisets with exhaustive search induction over
+arbitrary finite index sets.
 
 \paragraph{Proof checking.}
-The recorded build with Lean 4.35.0 and Mathlib revision
-\texttt{56a00585} passed with warnings treated as errors.
-The proof uses no \texttt{sorry}, custom axioms or
-\texttt{native\_decide}. Its only axioms are \texttt{propext},
-\texttt{Classical.choice} and \texttt{Quot.sound}. The same proof-term
-export was replayed independently by \texttt{leanchecker},
-\texttt{leanchecker-paranoid} and the Rust checker
+The complete package (\(118\) Lean files, \(106{,}604\) lines, \(17/17\)
+native Mathlib \texttt{rfl} specification gates, \(50/50\) audited print
+targets) built with Lean~4.35.0 and Mathlib revision \texttt{56a00585}
+with warnings treated as errors and zero warnings. The proof uses no
+\texttt{sorry}, custom axioms, or \texttt{native\_decide}; its only
+axioms are \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound}. The proof-term export (\(57{,}577\) exported
+declarations) was replayed independently by \texttt{leanchecker},
+\texttt{leanchecker-paranoid}, and the stock Rust kernel
 \texttt{nanoda\_bin}, all with zero errors.
 
 \section{Concluding remarks}\label{sec:end}
@@ -1059,9 +1079,10 @@ audit modules.
 \small\url{https://github.com/zxcipo753/brown-erdos-sos-ten-eight-three-sixteenths}
 \end{center}
 \noindent
-Zenodo archives the source bundle and compressed proof-term export
+Zenodo archives the manuscript and lightweight source bundle
 under the permanent, version-independent concept DOI
-\url{https://doi.org/10.5281/zenodo.25168928}.
+\url{https://doi.org/10.5281/zenodo.25168928}, while the compressed
+proof-term export archive is attached to the GitHub release.
 
 \paragraph{Author contributions and use of AI.}
 Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript drafting.
