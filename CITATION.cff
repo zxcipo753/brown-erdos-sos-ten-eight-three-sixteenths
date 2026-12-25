@@ -1,23 +1,23 @@
-cff-version: 1.2.0
-title: "The (10,8)-problem of Brown, Erdős and Sós"
-message: "If you use this preprint or accompanying artifacts, please cite it as below."
+cff-version: "1.2.0"
+message: "If you use or cite this work, please use the metadata below."
 type: article
+title: "The (10,8)-problem of Brown, Erdős and Sós"
 authors:
-  - given-names: Peiwei
-    family-names: Wu
+  - family-names: "Wu"
+    given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-  - given-names: Qian
-    family-names: Peng
-    email: "qianpeng@student.unimelb.edu.au"
+  - family-names: "Peng"
+    given-names: "Qian"
     orcid: "https://orcid.org/0009-0009-2486-2485"
-version: "1.2.0"
-date-released: "2026-12-17"
-doi: "10.5281/zenodo.25168928"
-license: MIT
+    email: "qianpeng@student.unimelb.edu.au"
+version: "2.0.0"
+doi: "10.5281/zenodo.25625353"
+date-released: "2026-12-25"
+license: "CC-BY-4.0"
 repository-code: "https://github.com/zxcipo753/brown-erdos-sos-ten-eight-three-sixteenths"
 keywords:
-  - extremal hypergraph theory
-  - Brown-Erdos-Sos problem
-  - 3-uniform hypergraphs
-  - cluster weighting
-  - linear programming
+  - "extremal combinatorics"
+  - "Brown-Erdos-Sos problem"
+  - "3-uniform hypergraphs"
+  - "Steiner triple systems"
+  - "sparse hypergraphs"

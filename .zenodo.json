@@ -2,26 +2,28 @@
   "title": "The (10,8)-problem of Brown, Erdős and Sós",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-17",
-  "version": "1.2.0",
+  "version": "2.0.0",
+  "publication_date": "2026-12-25",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     },
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     }
   ],
-  "description": "We resolve the quadratic 8-edge case of the Brown–Erdős–Sós problem for 3-uniform hypergraphs, proving that lim_{n -> infinity} f^{(3)}(n; 10, 8) / n^2 = 3/16 and confirming Conjecture 1.3 of Pikhurko and Sun. Specifically, we prove that every n-vertex G_8^{(3)}-free 3-uniform hypergraph has at most (3/8) C(n,2) edges via a two-phase non-monotone matching cluster-weighting framework. Starting from the finite Phase-1 closure under the monotone merging rules {1|1, 1|2, 2|2} (5,683 clusters), we perform a one-shot maximal matching along six exact claim-set rules, which avoids cascading cluster growth, preserves {1|1, 1|2, 2|2}-closure globally across both phases, admits no third shared vertex between matched clusters (yielding 294 pure external Phase-2 gluing classes), and is certified by an explicit rational weight pair with common denominator 144. This revision refines the historical conventions and bibliographic citations, expands the structural converse for Phase-2 unions, includes a compact 4-cluster, 8-pair exact dual certificate for the earlier one-weight optimum t = 13272/5053, and explains the connected-subset internal-gluing completeness argument.",
+  "description": "<p>The maximum number of triples on n vertices with no eight spanning at most ten vertices is (3/16 + o(1))n<sup>2</sup>, as conjectured by Pikhurko and Sun. We determine the minimum number of pairs needed by a finite template in the packing theorem that gives this density. Suppose also that any j ≤ 7 triples span at least j+2 vertices: for 3m + r triples (0 ≤ r &lt; 3, m sufficiently large), the minimum number of pairs in supports of tight sets of at most four triples is 8m + 3r + ⌈2√m⌉, and the same formula holds with five in place of four; for six triples the excess over 8m is Ω(m<sup>5/6</sup>).</p><p>We also answer the edge-deletion question of Glock et al. for eight triples: the worst deletion cost is o(n<sup>2</sup>) and exceeds n<sup>2−ε</sup> for every fixed ε &gt; 0 and all sufficiently large n.</p>",
   "keywords": [
-    "extremal hypergraph theory",
+    "extremal combinatorics",
     "Brown-Erdos-Sos problem",
     "3-uniform hypergraphs",
-    "cluster weighting",
-    "linear programming"
-  ],
-  "license": "MIT",
-  "access_right": "open"
+    "Steiner triple systems",
+    "sparse hypergraphs"
+  ]
 }
